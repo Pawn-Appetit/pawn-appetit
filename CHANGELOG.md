@@ -1,5 +1,46 @@
 # Pawn Appétit Changelog
 
+## [0.13.0]
+
+### Added
+
+- Faster partial position search with an index booster, richer query board and position results ([#426](https://github.com/Pawn-Appetit/pawn-appetit/pull/426)) - @dcadenas
+- Fork chooser to pick continuations at branch points, with a settings toggle and an option to open the chosen side line in the variations view ([#423](https://github.com/Pawn-Appetit/pawn-appetit/pull/423)) - @dcadenas
+- Game end times are now stored, games can be sorted by when they ended, and end times are backfilled when a stored game is re-imported ([#439](https://github.com/Pawn-Appetit/pawn-appetit/pull/439)) - @dcadenas
+- Command palette and global search, a new status bar and workbench toolbar
+- PGN file association so `.pgn` files open directly in the app, plus a recent files list
+- Simplified Chinese (zh-CN) translation ([#443](https://github.com/Pawn-Appetit/pawn-appetit/pull/443)) - @zh-Translator
+- Architecture overview (`docs/architecture.md`) and documented development checks in the README
+
+### Changed
+
+- Reworked UI/UX across the sidebar, top bar, boards, dashboard, import modal and settings
+- Virtualized move notation to fix freezes on large repertoires ([#421](https://github.com/Pawn-Appetit/pawn-appetit/pull/421)) - @dcadenas
+- File search no longer loads full PGN files
+- Typed board command routing and typed engine lifecycle state
+- Split database backend modules and extracted play game PGN serialization
+- Updated Italian translation ([#432](https://github.com/Pawn-Appetit/pawn-appetit/pull/432)) - @albanobattistella
+- Updated dependencies and pnpm version
+
+### Fixed
+
+- Hardened archive extraction against path traversal and unsafe symlinks, and tightened Tauri capabilities
+- Update check now reports available releases when the automatic updater fails
+- Fixed audio playback on Linux by bundling OGG sound files
+- Duplicate games when refreshing chess.com/Lichess accounts ([#424](https://github.com/Pawn-Appetit/pawn-appetit/pull/424)) - @dcadenas
+- chess.com sync dropping late daily games and duplicating re-imports ([#436](https://github.com/Pawn-Appetit/pawn-appetit/pull/436)) - @dcadenas
+- Remove Duplicates now keeps the richest copy of each game ([#439](https://github.com/Pawn-Appetit/pawn-appetit/pull/439)) - @dcadenas
+- Cached database views not refreshing after account sync ([#436](https://github.com/Pawn-Appetit/pawn-appetit/pull/436)) - @dcadenas
+- Database filters not being remembered and unreachable games in cached search ([#435](https://github.com/Pawn-Appetit/pawn-appetit/pull/435)) - @dcadenas
+- PGN dates rendering a day early in UTC-negative timezones ([#437](https://github.com/Pawn-Appetit/pawn-appetit/pull/437), [#438](https://github.com/Pawn-Appetit/pawn-appetit/pull/438)) - @dcadenas
+- Analysis arrow keys, play-from-here and off-target board clicks ([#434](https://github.com/Pawn-Appetit/pawn-appetit/pull/434)) - @dcadenas
+- Opening a PGN from the Downloads folder ([#433](https://github.com/Pawn-Appetit/pawn-appetit/pull/433)) - @dcadenas
+- Open file now navigates to the board view ([#422](https://github.com/Pawn-Appetit/pawn-appetit/pull/422)) - @dcadenas
+- sessionStorage quota overflow by compressing persisted tab state ([#420](https://github.com/Pawn-Appetit/pawn-appetit/pull/420)) - @dcadenas
+- Accounts missing from the sidebar nav ([#427](https://github.com/Pawn-Appetit/pawn-appetit/pull/427)) - @dcadenas
+- Route matching in the sidebar
+- Memory size not refreshing ([#425](https://github.com/Pawn-Appetit/pawn-appetit/pull/425)) - @dcadenas
+
 ## [0.12.1]
 
 ### Changed
