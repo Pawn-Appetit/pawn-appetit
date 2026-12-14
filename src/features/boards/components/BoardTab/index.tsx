@@ -33,12 +33,8 @@ export function BoardTab({
   closeTabsToRight: (v: string) => void;
   selected: boolean;
 }) {
-  const [open, toggleOpen] = useToggle();
   const [renaming, toggleRenaming] = useToggle();
-  const ref = useClickOutside(() => {
-    toggleOpen(false);
-    toggleRenaming(false);
-  });
+  const ref = useClickOutside(() => toggleRenaming(false));
 
   useHotkeys([
     [
@@ -63,8 +59,8 @@ export function BoardTab({
           : IconCopy;
 
   return (
-    <Menu opened={open} shadow="md" width={200} closeOnClickOutside>
-      <Menu.Target>
+    <Menu shadow="md" width={200}>
+      <Menu.ContextMenu>
         <Button
           component="div"
           className={cx(classes.tab, { [classes.selected]: selected })}
@@ -97,10 +93,6 @@ export function BoardTab({
               closeTab(tab.value);
             }
           }}
-          onContextMenu={(e) => {
-            toggleOpen();
-            e.preventDefault();
-          }}
         >
           <ContentEditable
             innerRef={ref}
@@ -113,7 +105,7 @@ export function BoardTab({
             }}
           />
         </Button>
-      </Menu.Target>
+      </Menu.ContextMenu>
       <Menu.Dropdown>
         <Menu.Item
           leftSection={<IconCopy size="0.875rem" />}

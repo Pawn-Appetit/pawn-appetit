@@ -1,28 +1,27 @@
 import { Box, rgba, useMantineTheme } from "@mantine/core";
 import { IconFlag } from "@tabler/icons-react";
-import { type ForwardedRef, forwardRef } from "react";
+import { type ComponentPropsWithoutRef, type ForwardedRef, forwardRef } from "react";
 import { useTranslation } from "react-i18next";
 import { ANNOTATION_INFO, type Annotation } from "@/utils/annotation";
 import * as classes from "./MoveCell.css";
 
-interface MoveCellProps {
+interface MoveCellProps extends Omit<ComponentPropsWithoutRef<"button">, "onClick" | "color"> {
   annotations: Annotation[];
   isStart: boolean;
   isCurrentVariation: boolean;
   move: string;
   onClick: () => void;
-  onContextMenu: (e: React.MouseEvent) => void;
 }
 
 const MoveCell = forwardRef(function MoveCell(
-  props: MoveCellProps,
+  { annotations, isStart, isCurrentVariation, move, onClick, style, ...others }: MoveCellProps,
   ref: ForwardedRef<HTMLButtonElement>,
 ) {
   const { t } = useTranslation();
 
-  const color = ANNOTATION_INFO[props.annotations[0]]?.color || "gray";
+  const color = ANNOTATION_INFO[annotations[0]]?.color || "gray";
   const theme = useMantineTheme();
-  const hoverOpacity = props.isCurrentVariation ? 0.25 : 0.1;
+  const hoverOpacity = isCurrentVariation ? 0.25 : 0.1;
   let baseLight = theme.colors.gray[8];
   let hoverLight = rgba(baseLight, hoverOpacity);
   let baseDark = theme.colors.gray[1];
@@ -37,7 +36,7 @@ const MoveCell = forwardRef(function MoveCell(
     hoverDark = rgba(baseDark, hoverOpacity);
   }
 
-  if (props.isCurrentVariation) {
+  if (isCurrentVariation) {
     darkBg = rgba(theme.colors[color][6], 0.2);
     lightBg = rgba(theme.colors[color][6], 0.2);
     hoverLight = rgba(lightBg, 0.25);
@@ -46,10 +45,12 @@ const MoveCell = forwardRef(function MoveCell(
 
   return (
     <Box
+      {...others}
       ref={ref}
       component="button"
       className={classes.cell}
       style={{
+        ...style,
         "--light-color": baseLight,
         "--light-hover-color": hoverLight,
         "--dark-color": baseDark,
@@ -57,12 +58,11 @@ const MoveCell = forwardRef(function MoveCell(
         "--dark-bg": darkBg,
         "--light-bg": lightBg,
       }}
-      onClick={props.onClick}
-      onContextMenu={props.onContextMenu}
+      onClick={onClick}
     >
-      {props.isStart && <IconFlag style={{ marginRight: 5 }} size="0.875rem" />}
-      {t("formatters.moveNotation", { move: props.move })}
-      {props.annotations
+      {isStart && <IconFlag style={{ marginRight: 5 }} size="0.875rem" />}
+      {t("formatters.moveNotation", { move: move })}
+      {annotations
         .filter((ann) => ann !== "Best") // Don't show "Best" as text, only as color
         .join("")}
     </Box>

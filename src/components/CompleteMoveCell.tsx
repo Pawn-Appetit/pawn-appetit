@@ -1,5 +1,4 @@
-import { ActionIcon, Box, Menu, Portal, Tooltip } from "@mantine/core";
-import { useClickOutside } from "@mantine/hooks";
+import { ActionIcon, Box, Menu, Tooltip } from "@mantine/core";
 import {
   IconArrowsJoin,
   IconChevronsUp,
@@ -10,7 +9,7 @@ import {
 } from "@tabler/icons-react";
 import equal from "fast-deep-equal";
 import { useAtomValue } from "jotai";
-import { memo, useContext, useState } from "react";
+import { memo, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { useStore } from "zustand";
 import { useStoreWithEqualityFn } from "zustand/traditional";
@@ -97,10 +96,6 @@ function CompleteMoveCell({
   const moveNumber = Math.ceil(halfMoves / 2);
   const isWhite = halfMoves % 2 === 1;
   const hasNumber = halfMoves > 0 && (first || isWhite);
-  const ref = useClickOutside(() => {
-    setOpen(false);
-  });
-  const [open, setOpen] = useState(false);
   const currentTab = useAtomValue(currentTabAtom);
 
   const { t } = useTranslation();
@@ -119,63 +114,56 @@ function CompleteMoveCell({
       >
         {hasNumber && `${moveNumber.toString()}${isWhite ? "." : "..."}`}
         {move && (
-          <Menu opened={open} width={200}>
-            <Menu.Target>
+          <Menu width={200}>
+            <Menu.ContextMenu>
               <MoveCell
-                ref={ref}
                 move={move}
                 annotations={annotations}
                 isStart={effectiveIsStart}
                 isCurrentVariation={isCurrentVariation}
                 onClick={() => goToMove(movePath)}
-                onContextMenu={(e: React.MouseEvent) => {
-                  setOpen((v) => !v);
-                  e.preventDefault();
-                }}
               />
-            </Menu.Target>
+            </Menu.ContextMenu>
 
-            <Portal>
-              <Menu.Dropdown>
-                {currentTab?.source?.type === "file" &&
-                  currentTab.source.metadata.type === "repertoire" && (
-                    <Menu.Item
-                      leftSection={<IconFlag size="0.875rem" />}
-                      onClick={() => setStart(movePath)}
-                    >
-                      {t("features.menu.markAsStart")}
-                    </Menu.Item>
-                  )}
-                <Menu.Item
-                  leftSection={<IconChevronsUp size="0.875rem" />}
-                  onClick={() => promoteToMainline(movePath)}
-                >
-                  {t("features.menu.promoteToMainLine")}
-                </Menu.Item>
+            <Menu.Dropdown>
+              {currentTab?.source?.type === "file" &&
+                currentTab.source.metadata.type === "repertoire" && (
+                  <Menu.Item
+                    leftSection={<IconFlag size="0.875rem" />}
+                    onClick={() => setStart(movePath)}
+                  >
+                    {t("features.menu.markAsStart")}
+                  </Menu.Item>
+                )}
+              <Menu.Item
+                leftSection={<IconChevronsUp size="0.875rem" />}
+                onClick={() => promoteToMainline(movePath)}
+              >
+                {t("features.menu.promoteToMainLine")}
+              </Menu.Item>
 
-                <Menu.Item
-                  leftSection={<IconChevronUp size="0.875rem" />}
-                  onClick={() => promoteVariation(movePath)}
-                >
-                  {t("features.menu.promoteVariation")}
-                </Menu.Item>
+              <Menu.Item
+                leftSection={<IconChevronUp size="0.875rem" />}
+                onClick={() => promoteVariation(movePath)}
+              >
+                {t("features.menu.promoteVariation")}
+              </Menu.Item>
 
-                <Menu.Item
-                  leftSection={<IconCopy size="0.875rem" />}
-                  onClick={() => copyVariationPgn(movePath)}
-                >
-                  {t("features.menu.copyVariationPGN")}
-                </Menu.Item>
+              <Menu.Item
+                leftSection={<IconCopy size="0.875rem" />}
+                onClick={() => copyVariationPgn(movePath)}
+              >
+                {t("features.menu.copyVariationPGN")}
+              </Menu.Item>
 
-                <Menu.Item
-                  color="red"
-                  leftSection={<IconX size="0.875rem" />}
-                  onClick={() => deleteMove(movePath)}
-                >
-                  {t("features.menu.deleteMove")}
-                </Menu.Item>
-              </Menu.Dropdown>
-            </Portal>
+              <Menu.Item
+                color="red"
+                leftSection={<IconX size="0.875rem" />}
+                onClick={() => deleteMove(movePath)}
+              >
+                {t("features.menu.deleteMove")}
+              </Menu.Item>
+            </Menu.Dropdown>
           </Menu>
         )}
         {transpositions.length > 0 && (
