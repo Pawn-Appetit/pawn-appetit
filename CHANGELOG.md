@@ -1,5 +1,11 @@
 # Pawn Appétit Changelog
 
+## [0.13.1]
+
+### Fixed
+
+- Context-menu actions on moves and board tabs now work reliably
+
 ## [0.13.0]
 
 ### Added
