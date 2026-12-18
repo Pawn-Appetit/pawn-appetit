@@ -13,8 +13,8 @@ import { ask, message, open } from "@tauri-apps/plugin-dialog";
 import { openPath } from "@tauri-apps/plugin-opener";
 import { exit, relaunch } from "@tauri-apps/plugin-process";
 import { check } from "@tauri-apps/plugin-updater";
-import { useAtom } from "jotai";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useAtom, useAtomValue } from "jotai";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { match } from "ts-pattern";
 import {
@@ -29,6 +29,7 @@ import AboutModal from "@/components/About";
 import { SideBar } from "@/components/Sidebar";
 import StatusBar from "@/components/StatusBar";
 import TopBar from "@/components/TopBar";
+import ZenModeOverlay from "@/components/ZenModeOverlay";
 import { getVersionCheckConfig } from "@/config";
 import {
   type BoardCommandId,
@@ -39,8 +40,15 @@ import ImportModal from "@/features/boards/components/ImportModal";
 import { CUSTOM_EVENTS } from "@/features/boards/constants";
 import { useResponsiveLayout } from "@/hooks/useResponsiveLayout";
 import { checkForUpdates as checkLatestRelease } from "@/services/version-checker";
-import { activeTabAtom, densityAtom, tabsAtom } from "@/state/atoms";
+import {
+  activeTabAtom,
+  densityAtom,
+  tabsAtom,
+  zenFullscreenAtom,
+  zenModeAtom,
+} from "@/state/atoms";
 import { keyMapAtom } from "@/state/keybindings";
+import { env } from "@/utils/detectEnvironment";
 import { openFileAndRemember } from "@/utils/files";
 import { formatHotkeyDisplay } from "@/utils/formatHotkey";
 import {
@@ -160,8 +168,42 @@ function RootLayout() {
   const [, setTabs] = useAtom(tabsAtom);
   const [activeTab, setActiveTab] = useAtom(activeTabAtom);
   const [density] = useAtom(densityAtom);
+  const [zenMode, setZenMode] = useAtom(zenModeAtom);
+  const zenFullscreen = useAtomValue(zenFullscreenAtom);
+  const previousFullscreenRef = useRef<boolean | null>(null);
   const [keyMap] = useAtom(keyMapAtom);
   const [recentFiles, setRecentFiles] = useState(() => getRecentFiles());
+
+  const toggleZenMode = useCallback(() => {
+    setZenMode((prev) => !prev);
+  }, [setZenMode]);
+
+  useEffect(() => {
+    if (!env.isDesktop()) return;
+
+    const syncFullscreen = async () => {
+      try {
+        const webviewWindow = getCurrentWebviewWindow();
+        if (zenMode) {
+          if (!zenFullscreen) return;
+          const isFs = await webviewWindow.isFullscreen();
+          previousFullscreenRef.current = isFs;
+          if (!isFs) {
+            await webviewWindow.setFullscreen(true);
+          }
+        } else if (previousFullscreenRef.current === false) {
+          previousFullscreenRef.current = null;
+          await webviewWindow.setFullscreen(false);
+        } else {
+          previousFullscreenRef.current = null;
+        }
+      } catch (error) {
+        console.error("Failed to sync fullscreen for Zen Mode:", error);
+      }
+    };
+
+    void syncFullscreen();
+  }, [zenMode, zenFullscreen]);
 
   const openPgnFilePath = useCallback(
     async (filePath: string) => {
@@ -609,8 +651,19 @@ function RootLayout() {
         [keyMap.OPEN_SETTINGS.keys, () => navigate({ to: "/settings" })],
         [keyMap.SHOW_KEYBINDINGS.keys, () => navigate({ to: "/settings/keyboard-shortcuts" })],
         [keyMap.TOGGLE_HELP.keys, () => navigate({ to: "/settings/keyboard-shortcuts" })],
+        [keyMap.TOGGLE_ZEN_MODE.keys, toggleZenMode],
       ] as HotkeyItem[],
-    [keyMap, createNewTab, navigate, t, setTabs, setActiveTab, openNewFile, handleCloseTab],
+    [
+      keyMap,
+      createNewTab,
+      navigate,
+      t,
+      setTabs,
+      setActiveTab,
+      openNewFile,
+      handleCloseTab,
+      toggleZenMode,
+    ],
   );
 
   useHotkeys(hotkeyBindings);
@@ -754,6 +807,8 @@ function RootLayout() {
         resetWorkspaceLayout: () => {
           window.dispatchEvent(new Event(CUSTOM_EVENTS.WORKSPACE_RESET_LAYOUT));
         },
+        zenMode,
+        toggleZenMode,
       }),
     [
       navigate,
@@ -767,6 +822,8 @@ function RootLayout() {
       handleCloseOtherTabs,
       activeBoardCommands,
       getBoardAction,
+      zenMode,
+      toggleZenMode,
     ],
   );
 
@@ -929,6 +986,7 @@ function RootLayout() {
             shortcut: formatHotkeyDisplay(keyMap.SPOTLIGHT_SEARCH.keys),
             action: () => spotlight.open(),
           },
+          ...commandMenuOptions(t("features.menu.view")),
           { label: "divider" },
           {
             label: t("features.menu.reload"),
@@ -1086,21 +1144,24 @@ function RootLayout() {
         }}
         data-density={density}
       >
-        <AppShell.Header>
+        <AppShell.Header style={zenMode ? { display: "none" } : undefined}>
           <TopBar
             menuActions={menuActions}
             commands={appCommands}
             searchProviders={searchProviders}
           />
         </AppShell.Header>
-        <AppShell.Navbar>{layout.sidebar.position === "navbar" && <SideBar />}</AppShell.Navbar>
+        <AppShell.Navbar style={zenMode ? { display: "none" } : undefined}>
+          {!zenMode && layout.sidebar.position === "navbar" && <SideBar />}
+        </AppShell.Navbar>
         <AppShell.Main style={{ display: "flex", flexDirection: "column" }}>
           <Outlet />
         </AppShell.Main>
-        <AppShell.Footer>
-          {layout.sidebar.position === "footer" ? <SideBar /> : <StatusBar />}
+        <AppShell.Footer style={zenMode ? { display: "none" } : undefined}>
+          {!zenMode && (layout.sidebar.position === "footer" ? <SideBar /> : <StatusBar />)}
         </AppShell.Footer>
       </AppShell>
+      <ZenModeOverlay />
     </ModalsProvider>
   );
 }

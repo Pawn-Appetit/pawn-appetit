@@ -61,6 +61,8 @@ import {
   snapArrowsAtom,
   spellCheckAtom,
   storedDocumentDirAtom,
+  zenFullscreenAtom,
+  zenHideEvalBarAtom,
 } from "@/state/atoms";
 import { hasTranslatedPieceChars } from "@/utils/format";
 import ColorControl from "../themes/components/ColorControl";
@@ -820,6 +822,52 @@ export default function Page() {
               </Text>
             </div>
             <SettingsSwitch atom={blindfoldAtom} />
+          </Group>
+        ),
+      },
+      {
+        id: "zen-hide-eval-bar",
+        title: t("settings.appearance.zenHideEvalBar", "Hide Eval Bar in Zen Mode"),
+        description: t(
+          "settings.appearance.zenHideEvalBarDesc",
+          "Hide the evaluation bar and engine arrows while Zen Mode is active",
+        ),
+        tab: "appearance",
+        component: (
+          <Group justify="space-between" wrap="nowrap" gap="xl" className={classes.item}>
+            <div>
+              <Text>{t("settings.appearance.zenHideEvalBar", "Hide Eval Bar in Zen Mode")}</Text>
+              <Text size="xs" c="dimmed">
+                {t(
+                  "settings.appearance.zenHideEvalBarDesc",
+                  "Hide the evaluation bar and engine arrows while Zen Mode is active",
+                )}
+              </Text>
+            </div>
+            <SettingsSwitch atom={zenHideEvalBarAtom} />
+          </Group>
+        ),
+      },
+      {
+        id: "zen-fullscreen",
+        title: t("settings.appearance.zenFullscreen", "Fullscreen in Zen Mode"),
+        description: t(
+          "settings.appearance.zenFullscreenDesc",
+          "Automatically enter window fullscreen when Zen Mode is enabled",
+        ),
+        tab: "appearance",
+        component: (
+          <Group justify="space-between" wrap="nowrap" gap="xl" className={classes.item}>
+            <div>
+              <Text>{t("settings.appearance.zenFullscreen", "Fullscreen in Zen Mode")}</Text>
+              <Text size="xs" c="dimmed">
+                {t(
+                  "settings.appearance.zenFullscreenDesc",
+                  "Automatically enter window fullscreen when Zen Mode is enabled",
+                )}
+              </Text>
+            </div>
+            <SettingsSwitch atom={zenFullscreenAtom} />
           </Group>
         ),
       },

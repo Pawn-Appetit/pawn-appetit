@@ -1,7 +1,7 @@
 import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd";
 import { ActionIcon, Box, Group, ScrollArea, Tabs } from "@mantine/core";
 import { IconPlus } from "@tabler/icons-react";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import { useCallback, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -16,6 +16,7 @@ import "react-mosaic-component/react-mosaic-component.css";
 import "@/styles/react-mosaic.css";
 import { TreeStateProvider } from "@/components/TreeStateContext";
 import { useResponsiveLayout } from "@/hooks/useResponsiveLayout";
+import { zenModeAtom } from "@/state/atoms";
 import BoardAnalysis from "./components/BoardAnalysis";
 import BoardGame from "./components/BoardGame";
 import BoardVariants from "./components/BoardVariants";
@@ -30,6 +31,7 @@ import {
   DROPPABLE_IDS,
   MAX_TABS,
   MOSAIC_PANE_CONSTRAINTS,
+  MOSAIC_PORTAL_IDS,
   normalizeMosaicLayout,
   REPORT_ID_PREFIX,
   SCROLL_AREA_CONFIG,
@@ -44,6 +46,7 @@ const fullLayout = createFullLayout();
 
 export default function BoardsPage() {
   const { t } = useTranslation();
+  const zenMode = useAtomValue(zenModeAtom);
   const {
     tabs,
     activeTab,
@@ -131,63 +134,73 @@ export default function BoardsPage() {
           width: "100%",
         }}
       >
-        <Box p="md">
-          <ScrollArea scrollbarSize={SCROLL_AREA_CONFIG.SCROLLBAR_SIZE} scrollbars="x">
-            <Droppable droppableId={DROPPABLE_IDS.TABS} direction="horizontal">
-              {(provided) => (
-                <div
-                  ref={provided.innerRef}
-                  {...provided.droppableProps}
-                  style={{ display: "flex" }}
-                >
-                  {tabs.map((tab, i) => (
-                    <Draggable key={tab.value} draggableId={tab.value} index={i}>
-                      {(provided) => (
-                        <div
-                          ref={provided.innerRef}
-                          {...provided.draggableProps}
-                          {...provided.dragHandleProps}
-                        >
-                          <BoardTab
-                            tab={tab}
-                            setActiveTab={setActiveTab}
-                            closeTab={closeTab}
-                            renameTab={renameTab}
-                            duplicateTab={duplicateTab}
-                            closeOtherTabs={closeOtherTabs}
-                            closeTabsToRight={closeTabsToRight}
-                            selected={activeTab === tab.value}
-                          />
-                        </div>
-                      )}
-                    </Draggable>
-                  ))}
-                  {provided.placeholder}
-                  <Group gap="xs" wrap="nowrap">
-                    <ActionIcon
-                      variant="default"
-                      onClick={handleCreateTab}
-                      disabled={!canCreateNewTab()}
-                      size="lg"
-                      classNames={{
-                        root: classes.newTab,
-                      }}
-                      title={
-                        !canCreateNewTab()
-                          ? t("features.tabs.maxTabsReached", { max: MAX_TABS })
-                          : t("features.tabs.newTab")
-                      }
-                    >
-                      <IconPlus />
-                    </ActionIcon>
-                  </Group>
-                </div>
-              )}
-            </Droppable>
-          </ScrollArea>
-        </Box>
+        {!zenMode && (
+          <Box p="md">
+            <ScrollArea scrollbarSize={SCROLL_AREA_CONFIG.SCROLLBAR_SIZE} scrollbars="x">
+              <Droppable droppableId={DROPPABLE_IDS.TABS} direction="horizontal">
+                {(provided) => (
+                  <div
+                    ref={provided.innerRef}
+                    {...provided.droppableProps}
+                    style={{ display: "flex" }}
+                  >
+                    {tabs.map((tab, i) => (
+                      <Draggable key={tab.value} draggableId={tab.value} index={i}>
+                        {(provided) => (
+                          <div
+                            ref={provided.innerRef}
+                            {...provided.draggableProps}
+                            {...provided.dragHandleProps}
+                          >
+                            <BoardTab
+                              tab={tab}
+                              setActiveTab={setActiveTab}
+                              closeTab={closeTab}
+                              renameTab={renameTab}
+                              duplicateTab={duplicateTab}
+                              closeOtherTabs={closeOtherTabs}
+                              closeTabsToRight={closeTabsToRight}
+                              selected={activeTab === tab.value}
+                            />
+                          </div>
+                        )}
+                      </Draggable>
+                    ))}
+                    {provided.placeholder}
+                    <Group gap="xs" wrap="nowrap">
+                      <ActionIcon
+                        variant="default"
+                        onClick={handleCreateTab}
+                        disabled={!canCreateNewTab()}
+                        size="lg"
+                        classNames={{
+                          root: classes.newTab,
+                        }}
+                        title={
+                          !canCreateNewTab()
+                            ? t("features.tabs.maxTabsReached", { max: MAX_TABS })
+                            : t("features.tabs.newTab")
+                        }
+                      >
+                        <IconPlus />
+                      </ActionIcon>
+                    </Group>
+                  </div>
+                )}
+              </Droppable>
+            </ScrollArea>
+          </Box>
+        )}
         {tabs.map((tab) => (
-          <Tabs.Panel key={tab.value} value={tab.value} h="100%" w="100%" px="md" pb="md">
+          <Tabs.Panel
+            key={tab.value}
+            value={tab.value}
+            h="100%"
+            w="100%"
+            px={zenMode ? "sm" : "md"}
+            pt={zenMode ? "sm" : undefined}
+            pb={zenMode ? "sm" : "md"}
+          >
             <TabSwitch tab={tab} />
           </Tabs.Panel>
         ))}
@@ -221,6 +234,7 @@ function getWorkspaceMode(tab: Tab): WorkspaceMode {
 
 const TabSwitch = function TabSwitch({ tab }: { tab: Tab }) {
   const [workspaceLayouts, setWorkspaceLayouts] = useAtom(workspaceLayoutsAtom);
+  const zenMode = useAtomValue(zenModeAtom);
 
   const { layout } = useResponsiveLayout();
   const isMobileLayout = layout.chessBoard.layoutType === "mobile";
@@ -241,9 +255,13 @@ const TabSwitch = function TabSwitch({ tab }: { tab: Tab }) {
       ),
     [workspaceLayouts, workspaceMode],
   );
+  const effectiveLayout: MosaicNode<ViewId> = zenMode
+    ? (MOSAIC_PORTAL_IDS.BOARD as ViewId)
+    : currentLayout;
 
   const handleMosaicChange = useCallback(
     (currentNode: MosaicNode<ViewId> | null) => {
+      if (zenMode) return;
       if (currentNode && typeof currentNode === "object" && "direction" in currentNode) {
         if (currentNode.direction === "row") {
           const splitPercentage = currentNode.splitPercentages?.[0];
@@ -264,7 +282,7 @@ const TabSwitch = function TabSwitch({ tab }: { tab: Tab }) {
         [workspaceMode]: currentNode,
       }));
     },
-    [setWorkspaceLayouts, workspaceMode],
+    [setWorkspaceLayouts, workspaceMode, zenMode],
   );
 
   useEffect(() => {
@@ -287,7 +305,7 @@ const TabSwitch = function TabSwitch({ tab }: { tab: Tab }) {
         {!isMobileLayout && (
           <Mosaic<ViewId>
             renderTile={(id) => fullLayout[id]}
-            value={currentLayout}
+            value={effectiveLayout}
             onChange={handleMosaicChange}
             resize={resizeOptions}
           />
@@ -305,7 +323,7 @@ const TabSwitch = function TabSwitch({ tab }: { tab: Tab }) {
           {!isMobileLayout && (
             <Mosaic<ViewId>
               renderTile={(id) => fullLayout[id]}
-              value={currentLayout}
+              value={effectiveLayout}
               onChange={handleMosaicChange}
               resize={resizeOptions}
             />
@@ -319,7 +337,7 @@ const TabSwitch = function TabSwitch({ tab }: { tab: Tab }) {
       <TreeStateProvider id={tab.value}>
         <Mosaic<ViewId>
           renderTile={(id) => fullLayout[id]}
-          value={currentLayout}
+          value={effectiveLayout}
           onChange={handleMosaicChange}
           resize={resizeOptions}
         />

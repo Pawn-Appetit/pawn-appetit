@@ -2,12 +2,14 @@ import type { Piece } from "@lichess-org/chessground/types";
 import { ActionIcon, Box, Collapse, Group, Paper, Stack, Text } from "@mantine/core";
 import { useToggle } from "@mantine/hooks";
 import { IconChevronDown, IconChevronUp } from "@tabler/icons-react";
+import { useAtomValue } from "jotai";
 import { memo, Suspense, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import GameNotation from "@/components/GameNotation";
 import AnalysisPanel from "@/components/panels/analysis/AnalysisPanel";
 import { ResponsiveLoadingWrapper } from "@/components/ResponsiveLoadingWrapper";
 import { ResponsiveSkeleton } from "@/components/ResponsiveSkeleton";
+import { zenModeAtom } from "@/state/atoms";
 import Board from "./Board";
 
 interface MobileBoardLayoutProps {
@@ -98,6 +100,7 @@ function MobileBoardLayout({
   startGameDisabled,
 }: MobileBoardLayoutProps) {
   const { t } = useTranslation();
+  const zenMode = useAtomValue(zenModeAtom);
   const [isInitializing, setIsInitializing] = useState(true);
   const [initializationError, setInitializationError] = useState<Error | null>(null);
   const [isCollapsed, toggleCollapsed] = useToggle([false, true]);
@@ -152,26 +155,28 @@ function MobileBoardLayout({
     );
   }
   return (
-    <Stack h="100%" gap="xs" justify="space-between" align="stretch">
-      <Paper withBorder p="xs">
-        <Group justify="space-between" align="center">
-          <Text fw={700}>{t("features.board.tabs.analysis")}</Text>
-          <ActionIcon variant="subtle" onClick={() => toggleCollapsed()}>
-            {isCollapsed ? <IconChevronDown size="1rem" /> : <IconChevronUp size="1rem" />}
-          </ActionIcon>
-        </Group>
-        <Collapse
-          expanded={!isCollapsed}
-          transitionDuration={200}
-          transitionTimingFunction="linear"
-        >
-          <Box mt="xs">
-            <Suspense fallback={<ResponsiveSkeleton type="default" />}>
-              <AnalysisPanel />
-            </Suspense>
-          </Box>
-        </Collapse>
-      </Paper>
+    <Stack h="100%" gap="xs" justify={zenMode ? "center" : "space-between"} align="stretch">
+      {!zenMode && (
+        <Paper withBorder p="xs">
+          <Group justify="space-between" align="center">
+            <Text fw={700}>{t("features.board.tabs.analysis")}</Text>
+            <ActionIcon variant="subtle" onClick={() => toggleCollapsed()}>
+              {isCollapsed ? <IconChevronDown size="1rem" /> : <IconChevronUp size="1rem" />}
+            </ActionIcon>
+          </Group>
+          <Collapse
+            expanded={!isCollapsed}
+            transitionDuration={200}
+            transitionTimingFunction="linear"
+          >
+            <Box mt="xs">
+              <Suspense fallback={<ResponsiveSkeleton type="default" />}>
+                <AnalysisPanel />
+              </Suspense>
+            </Box>
+          </Collapse>
+        </Paper>
+      )}
 
       <Board
         dirty={dirty}
@@ -207,7 +212,7 @@ function MobileBoardLayout({
         startGameDisabled={startGameDisabled}
       />
 
-      {editingMode && editingCard ? editingCard : <GameNotation topBar={topBar} />}
+      {!zenMode && (editingMode && editingCard ? editingCard : <GameNotation topBar={topBar} />)}
     </Stack>
   );
 }

@@ -1,12 +1,13 @@
 import type { DrawShape } from "@lichess-org/chessground/draw";
 import type { Piece } from "@lichess-org/chessground/types";
 import { Box, Group, Text } from "@mantine/core";
-import { useHotkeys } from "@mantine/hooks";
+import { useElementSize, useHotkeys } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import {
   IconCamera,
   IconCopy,
   IconEraser,
+  IconFocus2,
   IconSwitchVertical,
   IconTool,
 } from "@tabler/icons-react";
@@ -48,6 +49,8 @@ import {
   showCoordinatesAtom,
   showDestsAtom,
   snapArrowsAtom,
+  zenHideEvalBarAtom,
+  zenModeAtom,
 } from "@/state/atoms";
 import { keyMapAtom } from "@/state/keybindings";
 import { blindfold, chessboard } from "@/styles/Chessboard.css";
@@ -203,6 +206,10 @@ function Board({
   const showCoordinates = useAtomValue(showCoordinatesAtom);
   const isBlindfold = useAtomValue(blindfoldAtom);
   const setBlindfold = useSetAtom(blindfoldAtom);
+  const [zenMode, setZenMode] = useAtom(zenModeAtom);
+  const zenHideEvalBar = useAtomValue(zenHideEvalBarAtom);
+  const showEvalBar = !(zenMode && zenHideEvalBar);
+  const { ref: boardAreaRef, width: boardAreaWidth, height: boardAreaHeight } = useElementSize();
 
   let dests: Map<SquareName, SquareName[]> = pos ? chessgroundDests(pos) : new Map();
   if (forcedEP && pos) {
@@ -289,7 +296,7 @@ function Board({
   }
 
   let shapes: DrawShape[] = [];
-  if (showArrows && evalOpen && arrows.size > 0 && pos) {
+  if (showArrows && evalOpen && showEvalBar && arrows.size > 0 && pos) {
     const engineLines: Record<
       number,
       {
@@ -492,6 +499,13 @@ function Board({
       ? [chessgroundMove(currentNode.move)[0], makeSquare(square)!]
       : undefined;
 
+  const evalBarSlotWidth = showEvalBar ? 37 : 0;
+  const zenBoardSize =
+    zenMode && boardAreaWidth > 0 && boardAreaHeight > 0
+      ? Math.max(0, Math.floor(Math.min(boardAreaWidth - evalBarSlotWidth, boardAreaHeight)))
+      : undefined;
+  const zenRowWidth = zenBoardSize !== undefined ? zenBoardSize + evalBarSlotWidth : undefined;
+
   return (
     <Box w="100%" h="100%">
       <Box
@@ -506,10 +520,17 @@ function Board({
           // Let the board use available space - responsive sizing is handled by the container
           maxWidth: "100%",
           maxHeight: "100%",
+          ...(zenMode ? { alignItems: "center", justifyContent: "center" } : {}),
         }}
       >
         {materialDiff && (
-          <Group ml="2.5rem" h="2.125rem">
+          <Group
+            ml={zenMode ? 0 : showEvalBar ? "2.5rem" : 0}
+            pl={zenMode && showEvalBar ? "2.5rem" : 0}
+            w={zenRowWidth ?? (zenMode ? "100%" : undefined)}
+            h="2.125rem"
+            style={{ flexShrink: 0 }}
+          >
             {hasClock && (
               <Clock
                 color={orientation === "black" ? "white" : "black"}
@@ -525,190 +546,233 @@ function Board({
             />
           </Group>
         )}
-        <Group
-          style={{
-            position: "relative",
-            flexWrap: "nowrap",
-          }}
-          gap="sm"
-        >
-          {currentNode.annotations.length > 0 && currentNode.move && square !== undefined && (
-            <Box pl="2.5rem" w="100%" h="100%" pos="absolute">
-              <Box pos="relative" w="100%" h="100%">
-                <AnnotationHint
-                  orientation={orientation}
-                  square={square}
-                  annotation={currentNode.annotations[0]}
-                />
-              </Box>
-            </Box>
-          )}
-          <Box
-            h="100%"
-            style={{
-              width: 25,
-            }}
-            onClick={() => setEvalOpen((prevState) => !prevState)}
-          >
-            <EvalBar score={currentNode.score?.value || null} orientation={orientation} />
-          </Box>
-          <Box
-            style={
-              isBasicAnnotation(currentNode.annotations[0])
-                ? {
-                    "--light-color": lightColor,
-                    "--dark-color": darkColor,
-                  }
-                : undefined
-            }
-            className={`${chessboard} ${isBlindfold ? blindfold : ""}`}
-            ref={boardRef}
-            onClick={() => {
-              if (eraseDrawablesOnClick ?? storeEraseDrawablesOnClick) {
-                (clearShapes ?? storeClearShapes)();
-              }
-            }}
-            onContextMenu={showContextMenu([
-              {
-                key: "copy-fen",
-                icon: <IconCopy size={16} />,
-                title: t("keybindings.copyFen"),
-                onClick: copyCurrentFen,
-              },
-              {
-                key: "flip-board",
-                icon: <IconSwitchVertical size={16} />,
-                title: t("keybindings.flipBoard"),
-                onClick: toggleOrientation ?? localToggleOrientation,
-              },
-              {
-                key: "clear-annotations",
-                icon: <IconEraser size={16} />,
-                title: t("features.board.actions.clearDrawings"),
-                onClick: clearShapes ?? storeClearShapes,
-              },
-              {
-                key: "setup-position",
-                icon: <IconTool size={16} />,
-                title: t("keybindings.setupPosition"),
-                onClick: toggleEditingMode,
-              },
-              {
-                key: "snapshot",
-                icon: <IconCamera size={16} />,
-                title: t("features.board.actions.takeSnapshot"),
-                onClick: takeSnapshot ?? localTakeSnapshot,
-              },
-            ])}
-            onWheel={(e) => {
-              if (enableBoardScroll) {
-                if (e.deltaY > 0) {
-                  goToNext();
-                } else {
-                  goToPrevious();
+        <Box
+          ref={boardAreaRef}
+          style={
+            zenMode
+              ? {
+                  flex: 1,
+                  minHeight: 0,
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
                 }
-              }
+              : { width: "100%" }
+          }
+        >
+          <Group
+            align="stretch"
+            style={{
+              position: "relative",
+              flexWrap: "nowrap",
+              ...(zenBoardSize !== undefined
+                ? { width: zenRowWidth, height: zenBoardSize }
+                : { width: "100%" }),
             }}
+            gap="sm"
           >
-            <PromotionModal
-              pendingMove={pendingMove}
-              cancelMove={() => setPendingMove(null)}
-              confirmMove={(p) => {
-                if (pendingMove) {
-                  makeMove({
-                    from: pendingMove.from,
-                    to: pendingMove.to,
-                    promotion: p,
-                  });
+            {currentNode.annotations.length > 0 && currentNode.move && square !== undefined && (
+              <Box pl={showEvalBar ? "2.5rem" : 0} w="100%" h="100%" pos="absolute">
+                <Box pos="relative" w="100%" h="100%">
+                  <AnnotationHint
+                    orientation={orientation}
+                    square={square}
+                    annotation={currentNode.annotations[0]}
+                  />
+                </Box>
+              </Box>
+            )}
+            {showEvalBar && (
+              <Box
+                style={{
+                  width: 25,
+                  flexShrink: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                }}
+                onClick={() => setEvalOpen((prevState) => !prevState)}
+              >
+                <EvalBar score={currentNode.score?.value || null} orientation={orientation} />
+              </Box>
+            )}
+            <Box
+              style={{
+                ...(isBasicAnnotation(currentNode.annotations[0])
+                  ? {
+                      "--light-color": lightColor,
+                      "--dark-color": darkColor,
+                    }
+                  : {}),
+                ...(zenBoardSize !== undefined
+                  ? { width: zenBoardSize, height: zenBoardSize, flex: "none" }
+                  : {}),
+              }}
+              className={`${chessboard} ${isBlindfold ? blindfold : ""}`}
+              ref={boardRef}
+              onClick={() => {
+                if (eraseDrawablesOnClick ?? storeEraseDrawablesOnClick) {
+                  (clearShapes ?? storeClearShapes)();
                 }
               }}
-              turn={turn}
-              orientation={orientation}
-            />
+              onContextMenu={showContextMenu([
+                {
+                  key: "copy-fen",
+                  icon: <IconCopy size={16} />,
+                  title: t("keybindings.copyFen"),
+                  onClick: copyCurrentFen,
+                },
+                {
+                  key: "flip-board",
+                  icon: <IconSwitchVertical size={16} />,
+                  title: t("keybindings.flipBoard"),
+                  onClick: toggleOrientation ?? localToggleOrientation,
+                },
+                {
+                  key: "clear-annotations",
+                  icon: <IconEraser size={16} />,
+                  title: t("features.board.actions.clearDrawings"),
+                  onClick: clearShapes ?? storeClearShapes,
+                },
+                {
+                  key: "setup-position",
+                  icon: <IconTool size={16} />,
+                  title: t("keybindings.setupPosition"),
+                  onClick: toggleEditingMode,
+                },
+                {
+                  key: "snapshot",
+                  icon: <IconCamera size={16} />,
+                  title: t("features.board.actions.takeSnapshot"),
+                  onClick: takeSnapshot ?? localTakeSnapshot,
+                },
+                {
+                  key: "zen-mode",
+                  icon: <IconFocus2 size={16} />,
+                  title: zenMode
+                    ? t("commands.exitZenMode", "Exit Zen Mode")
+                    : t("keybindings.toggleZenMode", "Zen Mode"),
+                  onClick: () => setZenMode((prev) => !prev),
+                },
+              ])}
+              onWheel={(e) => {
+                if (enableBoardScroll) {
+                  if (e.deltaY > 0) {
+                    goToNext();
+                  } else {
+                    goToPrevious();
+                  }
+                }
+              }}
+            >
+              <PromotionModal
+                pendingMove={pendingMove}
+                cancelMove={() => setPendingMove(null)}
+                confirmMove={(p) => {
+                  if (pendingMove) {
+                    makeMove({
+                      from: pendingMove.from,
+                      to: pendingMove.to,
+                      promotion: p,
+                    });
+                  }
+                }}
+                turn={turn}
+                orientation={orientation}
+              />
 
-            <Chessground
-              selectedPiece={selectedPiece}
-              setSelectedPiece={setSelectedPiece}
-              setBoardFen={setBoardFen}
-              orientation={orientation}
-              fen={currentNode.fen}
-              animation={{ enabled: !editingMode }}
-              coordinates={showCoordinates !== "none"}
-              coordinatesOnSquares={showCoordinates === "all"}
-              movable={{
-                free: editingMode,
-                color: movableColor,
-                dests:
-                  editingMode || viewOnly
-                    ? undefined
-                    : disableVariations && currentNode.children.length > 0
+              <Chessground
+                selectedPiece={selectedPiece}
+                setSelectedPiece={setSelectedPiece}
+                setBoardFen={setBoardFen}
+                orientation={orientation}
+                fen={currentNode.fen}
+                animation={{ enabled: !editingMode }}
+                coordinates={showCoordinates !== "none"}
+                coordinatesOnSquares={showCoordinates === "all"}
+                movable={{
+                  free: editingMode,
+                  color: movableColor,
+                  dests:
+                    editingMode || viewOnly
                       ? undefined
-                      : dests,
-                showDests,
-                events: {
-                  after(orig, dest, metadata) {
-                    if (!editingMode) {
-                      const from = parseSquare(orig)!;
-                      const to = parseSquare(dest)!;
+                      : disableVariations && currentNode.children.length > 0
+                        ? undefined
+                        : dests,
+                  showDests,
+                  events: {
+                    after(orig, dest, metadata) {
+                      if (!editingMode) {
+                        const from = parseSquare(orig)!;
+                        const to = parseSquare(dest)!;
 
-                      if (pos) {
-                        if (
-                          pos.board.get(from)?.role === "pawn" &&
-                          ((dest[1] === "8" && turn === "white") ||
-                            (dest[1] === "1" && turn === "black"))
-                        ) {
-                          if (autoPromote && !metadata.ctrlKey) {
-                            makeMove({
-                              from,
-                              to,
-                              promotion: "queen",
-                            });
+                        if (pos) {
+                          if (
+                            pos.board.get(from)?.role === "pawn" &&
+                            ((dest[1] === "8" && turn === "white") ||
+                              (dest[1] === "1" && turn === "black"))
+                          ) {
+                            if (autoPromote && !metadata.ctrlKey) {
+                              makeMove({
+                                from,
+                                to,
+                                promotion: "queen",
+                              });
+                            } else {
+                              setPendingMove({
+                                from,
+                                to,
+                              });
+                            }
                           } else {
-                            setPendingMove({
+                            makeMove({
                               from,
                               to,
                             });
                           }
-                        } else {
-                          makeMove({
-                            from,
-                            to,
-                          });
                         }
                       }
-                    }
+                    },
                   },
-                },
-              }}
-              turnColor={turn}
-              check={pos?.isCheck()}
-              lastMove={editingMode ? undefined : lastMove}
-              premovable={{
-                enabled: false,
-              }}
-              // Leverage Chessground's built-in touch optimization
-              draggable={{
-                enabled: !viewPawnStructure && !layout.chessBoard.touchOptimized,
-                deleteOnDropOff: editingMode,
-              }}
-              selectable={{
-                enabled: layout.chessBoard.touchOptimized,
-              }}
-              drawable={{
-                enabled: true,
-                visible: true,
-                defaultSnapToValidMove: snapArrows,
-                autoShapes: shapes,
-                onChange: (shapes) => {
-                  setShapes(shapes);
-                },
-              }}
-            />
-          </Box>
-        </Group>
-        <Group justify="space-between" h="2.125rem">
+                }}
+                turnColor={turn}
+                check={pos?.isCheck()}
+                lastMove={editingMode ? undefined : lastMove}
+                premovable={{
+                  enabled: false,
+                }}
+                // Leverage Chessground's built-in touch optimization
+                draggable={{
+                  enabled: !viewPawnStructure && !layout.chessBoard.touchOptimized,
+                  deleteOnDropOff: editingMode,
+                }}
+                selectable={{
+                  enabled: layout.chessBoard.touchOptimized,
+                }}
+                drawable={{
+                  enabled: true,
+                  visible: true,
+                  defaultSnapToValidMove: snapArrows,
+                  autoShapes: shapes,
+                  onChange: (shapes) => {
+                    setShapes(shapes);
+                  },
+                }}
+              />
+            </Box>
+          </Group>
+        </Box>
+        <Group
+          justify="space-between"
+          h="2.125rem"
+          w={zenRowWidth ?? (zenMode ? "100%" : undefined)}
+          style={{ flexShrink: 0 }}
+        >
           {materialDiff && (
-            <Group ml="2.5rem">
+            <Group
+              ml={zenMode ? 0 : showEvalBar ? "2.5rem" : 0}
+              pl={zenMode && showEvalBar ? "2.5rem" : 0}
+            >
               {hasClock && (
                 <Clock
                   color={orientation}
@@ -733,7 +797,7 @@ function Board({
 
           {moveInput && <MoveInput currentNode={currentNode} />}
 
-          {layout.chessBoard.layoutType !== "mobile" && (
+          {!zenMode && layout.chessBoard.layoutType !== "mobile" && (
             <BoardControlsMenu
               viewPawnStructure={viewPawnStructure ?? localViewPawnStructure}
               setViewPawnStructure={setViewPawnStructure ?? setLocalViewPawnStructure}
@@ -758,7 +822,7 @@ function Board({
         </Group>
 
         {/* MoveControls with board controls menu */}
-        {layout.chessBoard.layoutType === "mobile" && (
+        {!zenMode && layout.chessBoard.layoutType === "mobile" && (
           <MoveControls
             viewPawnStructure={viewPawnStructure ?? localViewPawnStructure}
             setViewPawnStructure={setViewPawnStructure ?? setLocalViewPawnStructure}

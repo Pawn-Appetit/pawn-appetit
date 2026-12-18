@@ -1,4 +1,5 @@
 import { Portal, Stack } from "@mantine/core";
+import { useAtomValue } from "jotai";
 import React, { memo, type ReactNode, useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import GameNotation from "@/components/GameNotation";
@@ -6,6 +7,7 @@ import MoveControls from "@/components/MoveControls";
 import { ResponsiveLoadingWrapper } from "@/components/ResponsiveLoadingWrapper";
 import { ResponsiveSkeleton } from "@/components/ResponsiveSkeleton";
 import { useResponsiveLayout } from "@/hooks/useResponsiveLayout";
+import { zenModeAtom } from "@/state/atoms";
 
 interface GameNotationWrapperProps {
   topBar?: boolean;
@@ -28,6 +30,7 @@ function GameNotationWrapper({
 }: GameNotationWrapperProps) {
   const { t } = useTranslation();
   const { layout } = useResponsiveLayout();
+  const zenMode = useAtomValue(zenModeAtom);
   const [isInitializing, setIsInitializing] = useState(false);
   const [initializationError, setInitializationError] = useState<Error | null>(null);
 
@@ -49,6 +52,10 @@ function GameNotationWrapper({
       gap: isNotationUnderBoard ? "md" : "xs",
     };
   }, [layout.gameNotationUnderBoard]);
+
+  if (zenMode) {
+    return null;
+  }
 
   // Show loading state
   if (isLoading || isInitializing) {

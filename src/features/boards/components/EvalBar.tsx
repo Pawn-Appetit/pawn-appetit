@@ -83,6 +83,9 @@ function EvalBar({ score, orientation }: { score: ScoreValue | null; orientation
         style={{
           width: 25,
           height: "100%",
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
           borderRadius: "var(--mantine-radius-xs)",
           overflow: "hidden",
         }}

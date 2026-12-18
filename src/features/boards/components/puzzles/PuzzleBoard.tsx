@@ -9,7 +9,7 @@ import { useStore } from "zustand";
 import { Chessground } from "@/components/Chessground";
 import { TreeStateContext } from "@/components/TreeStateContext";
 import PromotionModal from "@/features/boards/components/PromotionModal";
-import { blindfoldAtom, showCoordinatesAtom } from "@/state/atoms";
+import { blindfoldAtom, showCoordinatesAtom, zenModeAtom } from "@/state/atoms";
 import { keyMapAtom } from "@/state/keybindings";
 import { blindfold, chessboard } from "@/styles/Chessboard.css";
 import { uciNormalize } from "@/utils/chess";
@@ -151,15 +151,29 @@ function PuzzleBoard({
     reset();
   }
 
-  const { ref: parentRef, height: parentHeight } = useElementSize();
+  const { ref: parentRef, width: parentWidth, height: parentHeight } = useElementSize();
+  const zenMode = useAtomValue(zenModeAtom);
+  const zenBoardSize =
+    zenMode && parentWidth > 0 && parentHeight > 0
+      ? Math.floor(Math.min(parentWidth, parentHeight))
+      : undefined;
 
   return (
-    <Box w="100%" h="100%" ref={parentRef}>
+    <Box
+      w="100%"
+      h="100%"
+      ref={parentRef}
+      style={
+        zenMode ? { display: "flex", justifyContent: "center", alignItems: "center" } : undefined
+      }
+    >
       <Box
         className={`${chessboard} ${isBlindfold ? blindfold : ""}`}
-        style={{
-          maxWidth: parentHeight,
-        }}
+        style={
+          zenBoardSize !== undefined
+            ? { width: zenBoardSize, height: zenBoardSize, flex: "none" }
+            : { maxWidth: parentHeight }
+        }
       >
         <PromotionModal
           pendingMove={pendingMove}

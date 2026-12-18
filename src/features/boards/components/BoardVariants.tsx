@@ -23,6 +23,7 @@ import {
   enableAllAtom,
   pendingPlayFenAtom,
   tabsAtom,
+  zenModeAtom,
 } from "@/state/atoms";
 import { keyMapAtom } from "@/state/keybindings";
 import { defaultPGN, getMoveText, getPGN } from "@/utils/chess";
@@ -335,6 +336,7 @@ function BoardVariants() {
   const practiceTabSelected = useAtomValue(currentPracticeTabAtom);
   const { layout } = useResponsiveLayout();
   const isMobileLayout = layout.chessBoard.layoutType === "mobile";
+  const zenMode = useAtomValue(zenModeAtom);
   const [topBar] = useState(true);
 
   const isRepertoire =
@@ -418,14 +420,16 @@ function BoardVariants() {
               currentTabSourceType={currentTab?.source?.type || undefined}
             />
           </Portal>
-          <Portal target="#engine" style={{ height: "100%" }}>
-            <ResponsiveAnalysisPanels
-              currentTab={currentTabSelected}
-              onTabChange={(v) => setCurrentTabSelected(v || "info")}
-              isRepertoire={isRepertoire}
-              isPuzzle={isPuzzle}
-            />
-          </Portal>
+          {!zenMode && (
+            <Portal target="#engine" style={{ height: "100%" }}>
+              <ResponsiveAnalysisPanels
+                currentTab={currentTabSelected}
+                onTabChange={(v) => setCurrentTabSelected(v || "info")}
+                isRepertoire={isRepertoire}
+                isPuzzle={isPuzzle}
+              />
+            </Portal>
+          )}
         </>
       )}
       <GameNotationWrapper

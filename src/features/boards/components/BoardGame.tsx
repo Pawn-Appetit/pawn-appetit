@@ -67,6 +67,7 @@ import {
   loadableEnginesAtom,
   pendingPlayFenAtom,
   tabsAtom,
+  zenModeAtom,
 } from "@/state/atoms";
 import { getMainLine, getMoveText, getPGN } from "@/utils/chess";
 import { positionFromFen } from "@/utils/chessops";
@@ -1446,6 +1447,7 @@ function BoardGame() {
 
   const { layout } = useResponsiveLayout();
   const isMobileLayout = layout.chessBoard.layoutType === "mobile";
+  const zenMode = useAtomValue(zenModeAtom);
 
   const startGameDisabled =
     ((player1Settings.type === "engine" || player2Settings.type === "engine") &&
@@ -1506,160 +1508,164 @@ function BoardGame() {
               startGameDisabled={error !== null}
             />
           </Portal>
-          <Portal target="#engine" style={{ height: "100%", overflow: "hidden" }}>
-            <Paper withBorder shadow="sm" p="md" h="100%">
-              {gameState === "settingUp" && (
-                <ScrollArea h="100%" offsetScrollbars>
-                  <Stack>
-                    <Group>
-                      <Text flex={1} ta="center" fz="lg" fw="bold">
-                        {match(inputColor)
-                          .with("white", () => t("chess.white"))
-                          .with("random", () => t("chess.random"))
-                          .with("black", () => t("chess.black"))
-                          .exhaustive()}
-                      </Text>
-                      <ActionIcon onClick={cycleColor}>
-                        <IconArrowsExchange />
-                      </ActionIcon>
-                      <Text flex={1} ta="center" fz="lg" fw="bold">
-                        {match(inputColor)
-                          .with("white", () => t("chess.black"))
-                          .with("random", () => t("chess.random"))
-                          .with("black", () => t("chess.white"))
-                          .exhaustive()}
-                      </Text>
-                    </Group>
-                    <Box flex={1}>
-                      <Group style={{ alignItems: "start" }}>
-                        <OpponentForm
-                          sameTimeControl={sameTimeControl}
-                          opponent={player1Settings}
-                          setOpponent={setPlayer1Settings}
-                          setOtherOpponent={setPlayer2Settings}
-                          engines={engines}
-                          enginesState={enginesState}
-                        />
-                        <Divider orientation="vertical" />
-                        <OpponentForm
-                          sameTimeControl={sameTimeControl}
-                          opponent={player2Settings}
-                          setOpponent={setPlayer2Settings}
-                          setOtherOpponent={setPlayer1Settings}
-                          engines={engines}
-                          enginesState={enginesState}
+          {!zenMode && (
+            <Portal target="#engine" style={{ height: "100%", overflow: "hidden" }}>
+              <Paper withBorder shadow="sm" p="md" h="100%">
+                {gameState === "settingUp" && (
+                  <ScrollArea h="100%" offsetScrollbars>
+                    <Stack>
+                      <Group>
+                        <Text flex={1} ta="center" fz="lg" fw="bold">
+                          {match(inputColor)
+                            .with("white", () => t("chess.white"))
+                            .with("random", () => t("chess.random"))
+                            .with("black", () => t("chess.black"))
+                            .exhaustive()}
+                        </Text>
+                        <ActionIcon onClick={cycleColor}>
+                          <IconArrowsExchange />
+                        </ActionIcon>
+                        <Text flex={1} ta="center" fz="lg" fw="bold">
+                          {match(inputColor)
+                            .with("white", () => t("chess.black"))
+                            .with("random", () => t("chess.random"))
+                            .with("black", () => t("chess.white"))
+                            .exhaustive()}
+                        </Text>
+                      </Group>
+                      <Box flex={1}>
+                        <Group style={{ alignItems: "start" }}>
+                          <OpponentForm
+                            sameTimeControl={sameTimeControl}
+                            opponent={player1Settings}
+                            setOpponent={setPlayer1Settings}
+                            setOtherOpponent={setPlayer2Settings}
+                            engines={engines}
+                            enginesState={enginesState}
+                          />
+                          <Divider orientation="vertical" />
+                          <OpponentForm
+                            sameTimeControl={sameTimeControl}
+                            opponent={player2Settings}
+                            setOpponent={setPlayer2Settings}
+                            setOtherOpponent={setPlayer1Settings}
+                            engines={engines}
+                            enginesState={enginesState}
+                          />
+                        </Group>
+                      </Box>
+                      <Group justify="flex-start">
+                        <Checkbox
+                          label={t("game.sameTimeControl")}
+                          checked={sameTimeControl}
+                          onChange={handleSameTimeControlChange}
                         />
                       </Group>
-                    </Box>
-                    <Group justify="flex-start">
-                      <Checkbox
-                        label={t("game.sameTimeControl")}
-                        checked={sameTimeControl}
-                        onChange={handleSameTimeControlChange}
-                      />
-                    </Group>
-                    <Divider label={t("game.startingPosition")} />
-                    <Stack gap="md">
-                      <InputWrapper
-                        label={t("game.fen")}
-                        error={fenError}
-                        description={t("game.fenDescription")}
-                        styles={{
-                          label: {
-                            marginBottom: "0.25rem",
-                          },
-                          description: {
-                            marginTop: "0.25rem",
-                            marginBottom: "0.5rem",
-                          },
-                        }}
-                      >
-                        <Group gap="xs" wrap="nowrap" align="flex-end">
-                          <TextInput
-                            ref={fenInputRef}
-                            style={{ flex: 1 }}
-                            placeholder={INITIAL_FEN}
-                            value={customFen}
-                            radius="md"
-                            size="sm"
-                            variant="filled"
-                            onChange={(e) => {
-                              const newFen = e.target.value;
-                              setCustomFen(newFen);
-                              if (newFen.trim()) {
-                                validateFen(newFen);
-                              } else {
-                                setFenError(null);
-                              }
-                            }}
-                            onPaste={(e) => {
-                              // Ensure state is updated immediately on paste
-                              const pastedValue = e.clipboardData.getData("text");
-                              setTimeout(() => {
-                                setCustomFen(pastedValue);
-                                if (pastedValue.trim()) {
-                                  validateFen(pastedValue);
+                      <Divider label={t("game.startingPosition")} />
+                      <Stack gap="md">
+                        <InputWrapper
+                          label={t("game.fen")}
+                          error={fenError}
+                          description={t("game.fenDescription")}
+                          styles={{
+                            label: {
+                              marginBottom: "0.25rem",
+                            },
+                            description: {
+                              marginTop: "0.25rem",
+                              marginBottom: "0.5rem",
+                            },
+                          }}
+                        >
+                          <Group gap="xs" wrap="nowrap" align="flex-end">
+                            <TextInput
+                              ref={fenInputRef}
+                              style={{ flex: 1 }}
+                              placeholder={INITIAL_FEN}
+                              value={customFen}
+                              radius="md"
+                              size="sm"
+                              variant="filled"
+                              onChange={(e) => {
+                                const newFen = e.target.value;
+                                setCustomFen(newFen);
+                                if (newFen.trim()) {
+                                  validateFen(newFen);
                                 } else {
                                   setFenError(null);
                                 }
-                              }, 0);
-                            }}
-                            error={!!fenError}
-                            styles={{
-                              input: {
-                                fontFamily: "monospace",
-                                fontSize: "0.85rem",
-                                whiteSpace: "nowrap",
-                                overflowX: "auto",
-                              },
-                            }}
-                          />
-                          <ActionIcon
-                            variant="light"
-                            color="blue"
-                            onClick={applyFen}
-                            disabled={!!fenError || (!customFen.trim() && root.fen === INITIAL_FEN)}
-                            title={t("game.applyFen")}
-                            size="lg"
-                          >
-                            <IconCheck size={18} />
-                          </ActionIcon>
-                        </Group>
-                      </InputWrapper>
+                              }}
+                              onPaste={(e) => {
+                                // Ensure state is updated immediately on paste
+                                const pastedValue = e.clipboardData.getData("text");
+                                setTimeout(() => {
+                                  setCustomFen(pastedValue);
+                                  if (pastedValue.trim()) {
+                                    validateFen(pastedValue);
+                                  } else {
+                                    setFenError(null);
+                                  }
+                                }, 0);
+                              }}
+                              error={!!fenError}
+                              styles={{
+                                input: {
+                                  fontFamily: "monospace",
+                                  fontSize: "0.85rem",
+                                  whiteSpace: "nowrap",
+                                  overflowX: "auto",
+                                },
+                              }}
+                            />
+                            <ActionIcon
+                              variant="light"
+                              color="blue"
+                              onClick={applyFen}
+                              disabled={
+                                !!fenError || (!customFen.trim() && root.fen === INITIAL_FEN)
+                              }
+                              title={t("game.applyFen")}
+                              size="lg"
+                            >
+                              <IconCheck size={18} />
+                            </ActionIcon>
+                          </Group>
+                        </InputWrapper>
+                      </Stack>
+                      <Divider />
+                      <Button
+                        variant="default"
+                        fullWidth
+                        onClick={changeToAnalysisMode}
+                        leftSection={<IconZoomCheck />}
+                      >
+                        {t("features.board.actions.analyzeGame")}
+                      </Button>
                     </Stack>
-                    <Divider />
-                    <Button
-                      variant="default"
-                      fullWidth
-                      onClick={changeToAnalysisMode}
-                      leftSection={<IconZoomCheck />}
-                    >
-                      {t("features.board.actions.analyzeGame")}
-                    </Button>
+                  </ScrollArea>
+                )}
+                {(gameState === "playing" || gameState === "gameOver") && (
+                  <Stack h="100%">
+                    <Box flex={1}>
+                      <GameInfo headers={headers} />
+                    </Box>
+                    <Group grow>
+                      <Button onClick={handleNewGame} leftSection={<IconPlus />}>
+                        {t("keybindings.newGame")}
+                      </Button>
+                      <Button
+                        variant="default"
+                        onClick={changeToAnalysisMode}
+                        leftSection={<IconZoomCheck />}
+                      >
+                        {t("keybindings.analyzePosition")}
+                      </Button>
+                    </Group>
                   </Stack>
-                </ScrollArea>
-              )}
-              {(gameState === "playing" || gameState === "gameOver") && (
-                <Stack h="100%">
-                  <Box flex={1}>
-                    <GameInfo headers={headers} />
-                  </Box>
-                  <Group grow>
-                    <Button onClick={handleNewGame} leftSection={<IconPlus />}>
-                      {t("keybindings.newGame")}
-                    </Button>
-                    <Button
-                      variant="default"
-                      onClick={changeToAnalysisMode}
-                      leftSection={<IconZoomCheck />}
-                    >
-                      {t("keybindings.analyzePosition")}
-                    </Button>
-                  </Group>
-                </Stack>
-              )}
-            </Paper>
-          </Portal>
+                )}
+              </Paper>
+            </Portal>
+          )}
         </>
       )}
       <GameNotationWrapper topBar>
