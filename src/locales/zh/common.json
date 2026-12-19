@@ -25,6 +25,7 @@
     "cancel": "取消",
     "cannotUndo": "这一操作无法撤销",
     "nameAlreadyUsed": "名称已被使用",
+    "pathAlreadyUsed": "路径已被使用",
     "requireName": "必须填写名称",
     "requirePath": "必须填写路径",
     "pgnFile": "PGN 文件",
@@ -283,7 +284,7 @@
       "goToFiles": "前往文件",
       "goToDatabases": "前往数据库",
       "goToEngines": "前往引擎",
-      "goToLearn": "前往学习",
+      "goToTrain": "前往学习",
       "goToSettings": "前往设置",
       "goToKeyboardShortcuts": "前往键盘快捷键",
       "window": "窗口",
@@ -435,9 +436,27 @@
           "label": "图表",
           "CenterGraph": "定位到当前走法",
           "MainLineOnly": "切换仅显示主线视图",
-          "Transpositions": "显示/隐藏转换链接"
+          "Transpositions": "显示/隐藏转换链接",
+          "SearchPlaceholder": "搜索走法、评论、评注...",
+          "ZoomIn": "放大",
+          "ZoomOut": "缩小",
+          "FitToScreen": "图表适应屏幕",
+          "ToggleOrientation": "切换横向/纵向布局",
+          "ExpandAll": "展开所有分支",
+          "CollapseAll": "折叠所有变着",
+          "ShowEval": "显示引擎评估",
+          "ShowMastery": "显示练习掌握程度热力图",
+          "ShowMissingMoves": "显示开局库中缺失的走法",
+          "ToggleMinimap": "显示/隐藏小地图",
+          "ExportSvg": "导出图表为 SVG",
+          "Options": "图表显示选项",
+          "RootLabel": "起始局面",
+          "CollapseBranch": "折叠分支",
+          "ExpandBranch": "展开分支",
+          "MissingMoveHint": "点击将此走法加入开局库",
+          "Games": "对局",
+          "NoMatches": "无匹配结果"
         },
-        "centerGraph": "定位到当前走法",
         "analysis": "分析",
         "database": "数据库",
         "annotate": "评注",
@@ -778,6 +797,12 @@
       "helpTitle": "显示键盘快捷键帮助"
     }
   },
+  "forkChooser": {
+    "replies": "{{n}} 个后续走法",
+    "main": "主线",
+    "title": "分支选择器",
+    "description": "走到分支点时，在弹窗中显示可选的后续走法"
+  },
   "settings": {
     "board": {
       "title": "棋盘",
@@ -943,6 +968,10 @@
       "dark": "深色",
       "blindfold": "盲棋",
       "blindfoldDesc": "棋盘可见，但棋子被隐藏",
+      "zenHideEvalBar": "在禅模式下隐藏评估条",
+      "zenHideEvalBarDesc": "禅模式启用时隐藏评估条和引擎箭头",
+      "zenFullscreen": "禅模式下全屏",
+      "zenFullscreenDesc": "启用禅模式时自动进入窗口全屏",
       "showPlayInSidebar": "在侧边栏显示对局",
       "showPlayInSidebarDesc": "添加快捷操作，以便从侧边栏新建对局棋盘",
       "showAnalyzeInSidebar": "在侧边栏显示分析",
@@ -1322,6 +1351,7 @@
     "toggleSidebar": "切换侧边栏",
     "toggleNotation": "切换棋谱",
     "toggleFullscreen": "切换全屏",
+    "toggleZenMode": "切换禅模式",
     "focusBoard": "聚焦棋盘",
     "focusMoves": "聚焦走法",
     "showHint": "显示提示",
@@ -1368,7 +1398,7 @@
     },
     "choosePromotionPiece": "选择升变棋子："
   },
-  "learn": {
+  "train": {
     "chessMasteryHub": "国际象棋大师中心",
     "progressTooltip": "进度",
     "yourProgress": "你的进度",
