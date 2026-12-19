@@ -30,6 +30,7 @@ import { useResponsiveLayout } from "@/hooks/useResponsiveLayout";
 import { keyMapAtom } from "@/state/keybindings";
 import { env } from "@/utils/detectEnvironment";
 import { splitHotkeyDisplay } from "@/utils/formatHotkey";
+import { setFullscreenState, toggleWindowFullscreen } from "@/utils/fullscreen";
 import * as classes from "./TopBar.css";
 
 const appWindow = env.isDesktop() ? getCurrentWebviewWindow() : null;
@@ -300,13 +301,15 @@ function TopBar({
               radius="lg"
               onClick={async () => {
                 if (platform() === "macos") {
-                  const isFullscreen = await appWindow?.isFullscreen();
-                  await appWindow?.setFullscreen(!isFullscreen);
+                  await toggleWindowFullscreen();
+                } else if (await appWindow?.isFullscreen()) {
+                  await setFullscreenState(false);
                 } else {
-                  appWindow?.toggleMaximize();
+                  await appWindow?.toggleMaximize();
                 }
 
-                setMaximized((prev) => !prev);
+                const nextMaximized = (await appWindow?.isMaximized()) ?? !maximized;
+                setMaximized(nextMaximized);
               }}
               className={classes.icon}
               aria-label="Maximize window"
