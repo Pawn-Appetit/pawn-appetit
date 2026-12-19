@@ -36,12 +36,11 @@
     "generalSettings": "通用设置",
     "data": "数据",
     "games": {
-      "one": "{{count}} 游戏",
-      "other": "{{count}} 游戏"
+      "one": "{{count}} 局",
+      "other": "{{count}} 局"
     },
     "edit": "编辑",
     "enterFileName": "输入文件名",
-    "next": "下一个",
     "skip": "跳过",
     "reset": "重置",
     "incorrect": "不正确",
@@ -50,14 +49,13 @@
     "engine": "引擎",
     "unsavedChanges": {
       "title": "未保存的更改",
-      "desc": "您有未保存的更改。要在关闭前保存吗？",
+      "desc": "你有未保存的更改。要在关闭前保存吗？",
       "saveAndClose": "保存并关闭",
       "closeWithoutSaving": "不保存并关闭"
     },
     "loading": "加载中...",
     "continue": "继续",
-    "review": "复盘",
-    "noGameSelected": "未选择游戏",
+    "noGameSelected": "未选择对局",
     "pgnFiles": "PGN 文件",
     "clickToSelectMultiplePGN": "点击选择 PGN 文件（支持多选）",
     "multipleFiles": "已选择 {{count}} 个文件",
@@ -69,7 +67,6 @@
     "importMore": "导入更多",
     "close": "关闭",
     "import": "导入",
-    "all": "全部",
     "convert": "转换",
     "copied": "已复制",
     "copy": "复制",
@@ -91,12 +88,12 @@
     "black": "黑方",
     "random": "随机",
     "any": "任意",
-    "player": "玩家",
+    "player": "棋手",
     "opponent": "对手",
     "goMode": {
       "time": "时间",
       "depth": "深度",
-      "nodes": "局面数",
+      "nodes": "节点数",
       "infinite": "无限"
     },
     "annotate": {
@@ -120,7 +117,7 @@
       "initiative": "主动",
       "attack": "进攻",
       "counterplay": "反击",
-      "withCompensation": "优势补偿",
+      "withCompensation": "有补偿",
       "timeTrouble": "无暇多虑",
       "withIdea": "有想法",
       "onlyMove": "唯一着法",
@@ -129,20 +126,17 @@
       "best": "最佳"
     },
     "timeControl": {
-      "ultraBullet": "极限超快棋",
       "bullet": "超快棋",
       "blitz": "快棋",
       "rapid": "限时快棋",
-      "classical": "慢棋",
-      "correspondence": "通讯棋"
+      "classical": "慢棋"
     },
     "outcome": {
       "outcome": "结果",
       "selectOutcome": "选择结果",
       "draw": "平局",
       "whiteWins": "白方胜",
-      "blackWins": "黑方胜",
-      "unknown": "未知"
+      "blackWins": "黑方胜"
     },
     "opening": {
       "emptyBoard": "空棋盘",
@@ -164,14 +158,13 @@
     "errors": {
       "emptyBoard": "空棋盘",
       "invalidKings": "国王数量无效",
-      "oppositeCheck": "双方将军错误",
-      "pawnsOnBackrank": "兵在底线错误",
+      "oppositeCheck": "非行棋方被将军",
+      "pawnsOnBackrank": "兵位于底线",
       "invalidBoard": "无效的棋盘",
       "invalidCastlingRights": "无效的王车易位权",
       "invalidEpSquare": "无效的吃过路兵格",
       "invalidFen": "无效的 FEN",
       "invalidFullmoves": "无效的全回合数",
-      "invalidHaldmoves": "无效的半回合数",
       "invalidPockets": "无效的场外棋子",
       "invalidRemainingChecks": "无效的剩余将军次数",
       "invalidTurn": "无效的行棋方",
@@ -181,7 +174,6 @@
   "units": {
     "count": "{{count, number}}",
     "bytes": "{{bytes, bytes}}",
-    "bytesLong": "{{bytes, bytesLong}}",
     "bytesLabels": {
       "bytes": "字节",
       "bytesLong": "字节",
@@ -195,7 +187,6 @@
       "terabytesLong": "太字节"
     },
     "nodes": "{{nodes, nodes}}",
-    "nodesLong": "{{nodes, nodesLong}}",
     "nodesLabels": {
       "thousand": "千",
       "million": "百万",
@@ -207,7 +198,6 @@
       "nodesPerSecond": "节点/秒"
     },
     "duration": "{{duration, duration}}",
-    "durationLong": "{{duration, durationLong}}",
     "durationLabels": {
       "seconds": "s",
       "minutes": "m",
@@ -227,28 +217,10 @@
     }
   },
   "features": {
-    "richText": {
-      "bold": "粗体",
-      "italic": "斜体",
-      "underline": "下划线",
-      "strike": "删除线",
-      "clearFormatting": "清除格式",
-      "h1": "一级标题",
-      "h2": "二级标题",
-      "h3": "三级标题",
-      "h4": "四级标题",
-      "quote": "引用",
-      "hLine": "水平分隔",
-      "bulletList": "无序列表",
-      "numberedList": "有序列表",
-      "link": "链接",
-      "removeLink": "移除链接"
-    },
     "menu": {
       "file": "文件",
       "newTab": "新建标签页",
       "openFile": "打开文件",
-      "exit": "退出",
       "view": "视图",
       "reload": "刷新",
       "help": "帮助",
@@ -278,14 +250,6 @@
       "commandPalette": "命令面板",
       "forceReload": "强制重新加载",
       "go": "前往",
-      "goToDashboard": "前往仪表板",
-      "goToBoards": "前往棋盘",
-      "goToAccounts": "前往账户",
-      "goToFiles": "前往文件",
-      "goToDatabases": "前往数据库",
-      "goToEngines": "前往引擎",
-      "goToTrain": "前往学习",
-      "goToSettings": "前往设置",
       "goToKeyboardShortcuts": "前往键盘快捷键",
       "window": "窗口",
       "minimize": "最小化",
@@ -297,9 +261,7 @@
     },
     "sidebar": {
       "dashboard": "仪表板",
-      "board": "棋盘",
-      "accounts": "用户",
-      "files": "文件",
+      "accounts": "账户",
       "databases": "数据库",
       "engines": "引擎",
       "settings": "设置",
@@ -317,55 +279,10 @@
         "desc": "准备好走出你的下一步好棋了吗？"
       },
       "cards": {
-        "learn": {
-          "title": "学习国际象棋",
-          "desc": "交互式课程，从基础到高级策略学习国际象棋",
-          "button": "开始学习"
-        },
         "playChess": {
           "title": "开始对局",
           "desc": "和朋友或者引擎对弈",
           "button": "开始对局"
-        },
-        "analysisBoard": {
-          "title": "分析面板",
-          "desc": "分析棋局或者局面",
-          "button": "打开面板"
-        },
-        "importGame": {
-          "title": "导入棋局",
-          "desc": "从 PGN 文件导入棋局",
-          "button": "导入棋局"
-        },
-        "analyze": {
-          "title": "棋盘分析",
-          "desc": "利用强大的引擎分析局面、棋局和变化。",
-          "button": "分析"
-        },
-        "database": {
-          "title": "数据库访问",
-          "desc": "探索庞大的国际象棋数据库，研究大师棋局以加深理解。",
-          "button": "浏览"
-        },
-        "engine": {
-          "title": "引擎集成",
-          "desc": "添加并管理多个国际象棋引擎，自定义您的分析设置并增强灵活性。",
-          "button": "管理"
-        },
-        "puzzle": {
-          "title": "谜题",
-          "desc": "训练你的棋战技巧",
-          "button": "开始训练"
-        },
-        "account": {
-          "title": "账户",
-          "desc": "通过连接您的 Chess.com 或 Lichess 账户导入棋局和数据，获得个性化分析。",
-          "button": "连接"
-        },
-        "import": {
-          "title": "导入",
-          "desc": "上传并编辑 PGN 文件，分析您的棋局或在特定局面下进行研究，完全掌控。",
-          "button": "导入"
         }
       }
     },
@@ -392,25 +309,24 @@
         "import": "导入",
         "importComplete": "导入完成",
         "gamesImported": {
-          "one": "已导入 {{count}} 局对局",
-          "other": "已导入 {{count}} 局对局"
+          "one": "已导入 {{count}} 局",
+          "other": "已导入 {{count}} 局"
         },
         "errorCount": {
           "one": "{{count}} 个错误",
           "other": "{{count}} 个错误"
         },
         "allGamesImported": "所有对局均已成功导入！",
-        "partialImport": "成功导入 {{imported}} 局对局（共 {{total}} 局）",
+        "partialImport": "成功导入 {{imported}} 局（共 {{total}} 局）",
         "showErrors": "显示错误",
         "fileError": "文件出错：{{file}}",
         "generalError": "导入错误",
-        "gameError": "第 {{gameIndex}} 局对局出错",
-        "importedFiles": "已导入文件",
-        "analyzeFile": "分析"
+        "gameError": "第 {{gameIndex}} 局出错",
+        "importedFiles": "已导入文件"
       },
       "puzzle": {
         "title": "谜题",
-        "desc": "训练您的国际象棋技巧",
+        "desc": "训练你的国际象棋技巧",
         "button": "立即解题"
       },
       "limitReached": "已达标签页上限",
@@ -488,7 +404,6 @@
         "summary": "总结",
         "inactiveEngine": "引擎未启用",
         "syncGlobally": "全局同步",
-        "killEngine": "杀死引擎",
         "generateReport": "生成报告",
         "reportGenerated": "报告已生成",
         "generatingReport": "正在生成报告",
@@ -499,11 +414,11 @@
         "reversed": "反向分析",
         "reversedDesc": "从最后一步开始分析",
         "annotateNovelties": "评注新奇着法",
-        "annotateNoveltiesDesc": "在不在参考数据库中的第一个着法上添加注释",
+        "annotateNoveltiesDesc": "为不在参考数据库中的首个着法添加评注",
         "analyze": "分析",
         "advantage": "优势",
-        "accuracy": "精度",
-        "enableWDL": "您需要在引擎设置中启用 UCI_ShowWDL 才能使用此功能。"
+        "accuracy": "准确度",
+        "enableWDL": "你需要在引擎设置中启用 UCI_ShowWDL 才能使用此功能。"
       },
       "database": {
         "local": "本地",
@@ -530,54 +445,13 @@
       }
     },
     "lessons": {
-      "title": "国际象棋课程",
-      "selectToBegin": "选择一节课开始学习国际象棋",
-      "difficulty": {
-        "beginner": "初级",
-        "intermediate": "中级",
-        "advanced": "高级"
-      },
-      "startLesson": "开始课程",
       "backToLessons": "返回课程列表",
-      "backToLesson": "返回课程",
-      "startExercise": "开始练习",
-      "exercises": "练习",
-      "correct": "正确！做得好。",
-      "incorrect": "错误。再试一次。",
-      "progress": "进度",
-      "overallProgress": "总体进度",
-      "showHint": "显示提示",
-      "hint": "提示",
-      "tryMoves": "尝试以下走法之一",
       "completed": "已完成",
-      "exercisesCompleted": "个练习已完成",
-      "lessonCompleted": "恭喜！您已完成 {{lesson}}！",
-      "completionMessage": "您已成功完成本课程中的所有练习。继续保持！",
-      "description": "涵盖国际象棋基础的分步引导教程",
-      "lessons": "课程",
-      "backToLearn": "返回学习",
-      "tryTheseMoves": "尝试以下走法："
+      "lessonCompleted": "恭喜！你已完成 {{lesson}}！",
+      "completionMessage": "你已成功完成本课程中的所有练习。继续保持！"
     },
     "practice": {
-      "title": "国际象棋练习",
-      "description": "通过针对性练习提升国际象棋技巧",
-      "selectExercise": "选择一个练习开始训练",
-      "progress": "进度",
-      "exercises": "练习",
-      "completed": "已完成",
-      "start": "开始练习",
-      "showHint": "显示提示",
-      "hintText": "寻找战术机会或控制局面的关键格子。",
-      "congratulations": "恭喜！",
-      "completedCategory": "您已完成 {{category}} 中的所有练习！",
-      "practice": "练习",
-      "backToLearn": "返回学习",
-      "backToPractice": "返回练习",
-      "searchPlaceholder": "搜索练习类别...",
-      "noCategoriesFound": "未找到类别",
       "adjustSearchCriteria": "尝试调整搜索条件",
-      "resetExercise": "重置练习",
-      "lookForBestMove": "找出此局面的最佳着法，考虑所有战术动机！",
       "comingSoon": "即将推出",
       "startTraining": "开始训练",
       "continue": "继续"
@@ -585,15 +459,13 @@
     "engines": {
       "title": "引擎管理",
       "settings": {
-        "noEngine": "没有选中的引擎",
         "searchSettings": "搜索设置",
         "advancedSettings": "高级设置",
         "numOfLines": "分支数量",
         "numOfCores": "CPU 核心数量",
         "sizeOfHash": "Hash 大小",
         "editJSON": "编辑 JSON",
-        "reset": "重置为默认",
-        "selectEngineTip": "提示：选择一个引擎以编辑其设置。"
+        "reset": "重置为默认"
       },
       "add": {
         "title": "添加引擎",
@@ -630,14 +502,12 @@
         "title": "添加数据库",
         "web": "网络数据库",
         "errorFetch": "无法从服务器获取数据库信息",
-        "clickToSelectPGN": "点击选择 PGN 文件",
-        "convert": "转换"
+        "clickToSelectPGN": "点击选择 PGN 文件"
       },
       "settings": {
         "referenceDatabase": "作为参考数据库",
         "referenceDatabaseShort": "参考库",
         "indexed": "建立索引",
-        "indexedDesc": "索引可以加速搜索，但会占用额外的磁盘空间",
         "events": "赛事数量",
         "explore": "查看对局",
         "advancedTools": "高级工具",
@@ -645,22 +515,20 @@
         "mergePlayersDesc": "将数据库中第一位棋手替换为第二位棋手",
         "merge": "合并",
         "batchDelete": "批量删除",
-        "batchDeleteDesc": "这会不可逆地从数据库中删除对局，小心地使用",
+        "batchDeleteDesc": "此操作将不可逆地从数据库中删除对局，请谨慎操作",
         "removeDup": "删除重复对局",
         "removeEmpty": "删除空对局",
-        "actions": "动作",
+        "actions": "操作",
         "addGames": "添加对局",
         "exportPGN": "导出为 PGN",
         "buildSearchBooster": "构建加速器",
         "deleteSearchBooster": "删除加速器",
         "searchBooster": "搜索加速器",
-        "searchBoosterBuilt": "已为 {{indexed}} 局对局建立索引，耗时 {{duration}}。",
-        "searchBoosterDeleteFailed": "无法删除搜索加速器",
-        "searchBoosterDeleted": "加速器已删除。在重新构建之前，局面搜索将扫描每一局对局。",
+        "searchBoosterBuilt": "已为 {{indexed}} 局建立索引，耗时 {{duration}}。",
+        "searchBoosterDeleted": "加速器已删除。在重新构建之前，局面搜索将扫描每一局。",
         "searchBoosterDesc": "搜索加速器会为数据库中的每一个局面建立索引，使局面搜索可以跳过大多数对局。它会占用额外磁盘空间，你可以随时删除并重新构建。导入对局后请重新构建，以覆盖新导入的对局。",
-        "searchBoosterFailed": "无法构建搜索加速器",
-        "searchBoosterProgress": "已为 {{processed}} 局对局建立索引（共 {{total}} 局）",
-        "searchBoosterSkipped": "{{skipped}} 局对局无法读取，未纳入加速器。"
+        "searchBoosterProgress": "已为 {{processed}} 局建立索引（共 {{total}} 局）",
+        "searchBoosterSkipped": "{{skipped}} 局无法读取，未纳入加速器。"
       },
       "delete": {
         "title": "删除数据库",
@@ -695,7 +563,7 @@
       },
       "create": {
         "title": "新建文件",
-        "pgnPlaceholder": "在此粘贴您的 PGN..."
+        "pgnPlaceholder": "在此粘贴你的 PGN..."
       },
       "search": "搜索文件",
       "noFiles": "未找到文件",
@@ -717,7 +585,7 @@
     },
     "gameTable": {
       "date": "日期",
-      "plies": "回合数",
+      "plies": "半回合数",
       "event": "赛事",
       "site": "地点",
       "from": "从",
@@ -732,8 +600,7 @@
       "hideComments": "隐藏评论",
       "showVariations": "显示变化",
       "repertoireView": "开局库视图",
-      "mainLine": "主线",
-      "showVariationsTooltip": "显示变化"
+      "mainLine": "主线"
     },
     "pgnInput": {
       "comments": "评论",
@@ -748,12 +615,10 @@
       "jumpToNextOff": "关闭",
       "jumpToNextOnSuccess": "成功时",
       "jumpToNextOnSuccessAndFailure": "成功或失败时",
-      "playerRating": "玩家等级分",
+      "playerRating": "棋手等级分",
       "maxRating": "最高等级分",
       "newMax": "新最高分",
       "rating": "谜题等级分",
-      "averageSuccessRating": "平均成功等级分",
-      "averageFailRating": "平均失败等级分",
       "selectDatabase": "选择数据库",
       "ratingRange": "等级分范围",
       "progressive": "自适应",
@@ -761,7 +626,7 @@
       "inOrder": "按顺序",
       "newPuzzle": "新谜题",
       "analyzePosition": "分析局面",
-      "clearSession": "清除会话",
+      "clearSession": "清除本次记录",
       "showingSolution": "显示解答",
       "viewSolution": "查看解答",
       "loadingRatingRange": "正在加载等级分范围...",
@@ -788,13 +653,7 @@
       "updating": "正在更新...",
       "updateNow": "立即更新",
       "updateFailed": "更新失败",
-      "updateCompleted": "更新完成",
-      "checkingForUpdates": "正在检查更新",
       "noUpdatesAvailable": "没有可用更新"
-    },
-    "shortcuts": {
-      "title": "键盘快捷键",
-      "helpTitle": "显示键盘快捷键帮助"
     }
   },
   "forkChooser": {
@@ -807,7 +666,7 @@
     "board": {
       "title": "棋盘",
       "desc": "自定义分析面板和游戏控制",
-      "pieceDest": "棋子目的地",
+      "pieceDest": "棋子可达位置",
       "pieceDestDesc": "显示棋子可以到达的位置",
       "arrows": "箭头",
       "arrowsDesc": "用箭头显示最佳着法",
@@ -815,7 +674,7 @@
       "snapArrowsDesc": "将箭头吸附到合法的移动上",
       "consecutiveArrows": "连续箭头",
       "consecutiveArrowsDesc": "如果最佳着法中会多次移动同一个棋子，显示多个箭头",
-      "eraseDrawablesOnClick": "单击时擦除可绘制对象",
+      "eraseDrawablesOnClick": "单击时清除棋盘上的绘制内容",
       "eraseDrawablesOnClickDesc": "通过单击鼠标左键清除棋盘上绘制的箭头和圆圈",
       "autoPromotion": "自动升变",
       "autoPromotionDesc": "兵抵达底线时自动升变为后",
@@ -880,19 +739,10 @@
         "export": "导出主题",
         "exported": "主题已导出",
         "exportedMessage": "成功导出主题 {{name}}",
-        "exportFailed": "导出失败",
-        "exportFailedMessage": "无法导出主题。",
         "delete": "删除主题",
         "import": "导入主题",
-        "importFromFile": "从文件导入",
-        "importFromJSON": "从 JSON 导入",
-        "importTheme": "导入主题",
-        "importDesc": "在下方粘贴主题文件的 JSON 内容：",
-        "importPlaceholder": "在此粘贴主题 JSON...",
         "imported": "主题已导入",
         "importedMessage": "成功导入主题 {{name}}",
-        "importFailed": "导入失败",
-        "importFailedMessage": "无效的主题文件格式",
         "noCustomThemes": "暂无自定义主题，创建你的第一个自定义主题开始吧。",
         "builtIn": "内置",
         "apply": "应用主题",
@@ -926,7 +776,7 @@
         "components": "组件",
         "primaryColor": "主色",
         "defaultRadius": "默认圆角",
-        "fontFamily": "字体族",
+        "fontFamily": "字体",
         "monospaceFont": "等宽字体",
         "scale": "缩放",
         "luminanceThreshold": "亮度阈值",
@@ -937,10 +787,9 @@
         "black": "黑色",
         "colorPalettes": "调色板",
         "addColor": "添加颜色",
-        "newColorName": "输入颜色名称",
-        "autoDesc": "自动匹配系统偏好"
+        "newColorName": "输入颜色名称"
       },
-      "themeDesc": "总体的颜色主题",
+      "themeDesc": "选择并自定义界面主题",
       "custom": "自定义",
       "auto": "自动",
       "titleBar": "标题栏",
@@ -998,7 +847,7 @@
       "title": "目录",
       "desc": "自定义应用程序使用的目录",
       "files": "文件目录",
-      "filesDesc": "这是你在文件页面中的对局存储的位置"
+      "filesDesc": "文件页面中存储对局的位置"
     },
     "telemetry": "遥测",
     "telemetryDesc": "通过共享匿名使用数据来帮助改进 Pawn Appétit",
@@ -1014,12 +863,10 @@
     "both": "两者",
     "searchPlaceholder": "搜索设置",
     "noResultsFound": "未找到相关设置",
-    "gameplay": "游戏玩法",
+    "gameplay": "对局",
     "analysis": "分析",
     "interface": "界面",
     "system": "系统",
-    "about": "关于",
-    "aboutDesc": "进一步了解 Pawn Appétit",
     "telemetryLoading": "正在加载遥测设置...",
     "telemetryDetails": "遥测数据是匿名的，有助于我们了解 Pawn Appétit 的使用情况，从而改进体验。我们从不收集个人信息或对局内容。数据通过 Supabase 安全存储。",
     "pickValue": "选择数值",
@@ -1028,21 +875,13 @@
   "formatters": {
     "dateFormat": "{{date, dateformat}}",
     "dateTimeFormat": "{{date, datetimeformat}}",
-    "moveNotation": "{{move, moveNotation}}",
-    "bytes": "{{bytes, bytes}}",
-    "bytesLong": "{{bytes, bytesLong}}",
-    "nodes": "{{nodes, nodes}}",
-    "nodesLong": "{{nodes, nodesLong}}",
-    "duration": "{{duration, duration}}",
-    "durationLong": "{{duration, durationLong}}",
-    "score": "{{score, score}}"
+    "moveNotation": "{{move, moveNotation}}"
   },
   "databaseOptions": {
     "anyCount": "任意",
     "clearMaterial": "清除",
     "eitherColor": "任意",
     "markEmpty": "将格子标记为空——此处有任何棋子的对局都将被排除",
-    "material": "子力",
     "materialCountTooLow": "精确数量不能低于已放置在棋盘上的棋子数量。",
     "materialExact": "精确子力",
     "materialExactHint": "为每种棋子选择精确总数，或选择“任意”不作限制。",
@@ -1078,13 +917,12 @@
     "reportOr": "或在此："
   },
   "analysis": {
-    "noEnginesInstalled": "未安装引擎。请",
+    "noEnginesInstalled": "未安装引擎。请先",
     "addEngine": "添加引擎",
-    "first": "先。",
+    "first": "。",
     "checkOpponentThreat": "检查对手的威胁",
     "engineSpeed": "引擎运行速度",
-    "killEngine": "终止引擎",
-    "enableWDL": "启用 WDL"
+    "killEngine": "终止引擎"
   },
   "logs": {
     "filterAll": "全部",
@@ -1108,12 +946,10 @@
     "noEnginesAvailableDesc": "当前系统未安装或检测到任何国际象棋引擎。若要与引擎对弈，需要先安装一个引擎。",
     "installEngine": "安装引擎",
     "selectEngine": "选择引擎",
-    "openingFor": "开局：",
     "startingPosition": "起始局面",
     "fen": "FEN 局面",
     "fenDescription": "输入 FEN 局面，留空则使用标准起始局面",
     "applyFen": "应用 FEN",
-    "resetFen": "重置为初始局面",
     "invalidFen": "无效的 FEN 局面"
   },
   "databases": {
@@ -1122,51 +958,15 @@
     "loadError": "加载数据库出错",
     "reason": "原因",
     "checkFileError": "请检查文件是否存在以及你是否有读取权限",
-    "noTournamentSelected": "未选择锦标赛",
-    "noPlayerSelected": "未选择棋手",
-    "processingPlayerData": "正在处理棋手数据",
-    "searchPlaceholder": "搜索数据库...",
     "noDatabasesFound": "未找到数据库",
-    "player1": "棋手 1",
-    "player2": "棋手 2",
-    "on": "开",
-    "off": "关",
     "analyzeGame": "分析棋局",
-    "deleteGame": "删除棋局",
-    "fideInfo": {
-      "title": "国际棋联棋手信息",
-      "sex": "性别：{{sex}}",
-      "born": "出生：{{birthday}}",
-      "standard": "标准",
-      "rapid": "限时快棋",
-      "blitz": "快棋"
-    },
-    "playerTable": {
-      "minElo": "最低等级分",
-      "maxElo": "最高等级分"
-    },
-    "tournamentCard": {
-      "tabs": {
-        "games": "对局",
-        "leaderboard": "排行榜"
-      }
-    }
+    "deleteGame": "删除棋局"
   },
   "accounts": {
     "title": "账户",
     "viewDatabases": "查看棋手数据库",
     "processingGames": "正在处理对局...",
     "databaseLoadError": "加载数据库出错",
-    "searchPlaceholder": "搜索账户...",
-    "addAccount": "添加账户",
-    "name": "名称",
-    "website": "网站",
-    "username": "用户名",
-    "loginWithBrowser": "通过浏览器登录",
-    "loginWithBrowserDesc": "可更快下载对局",
-    "selectPlayer": "选择棋手",
-    "enterUsername": "输入你的用户名",
-    "noAccountsFound": "未找到账户",
     "personalCard": {
       "fideInfo": "国际棋联信息",
       "tabs": {
@@ -1175,19 +975,6 @@
         "openings": "开局"
       }
     },
-    "dateRange": {
-      "allTime": "全部时间"
-    },
-    "selector": {
-      "allWebsites": "全部网站",
-      "allAccounts": "全部账户",
-      "website": "网站",
-      "account": "账户"
-    },
-    "overview": {
-      "clickToSeeMonthDetails": "点击查看本月详情",
-      "clickToReturnToYears": "点击返回年份视图"
-    },
     "accountCard": {
       "mainAccount": "主账户",
       "setAsMainAccount": "设为主账户",
@@ -1195,7 +982,7 @@
       "downloadGames": "下载对局",
       "removeAccount": "移除账户",
       "downloaded": "已下载",
-      "gamesCount": "{{count}} 局对局",
+      "gamesCount": "{{count}} 局",
       "editName": "编辑名称",
       "lastUpdate": "最后更新",
       "saveChanges": "保存更改",
@@ -1204,9 +991,7 @@
   },
   "practice": {
     "noPositionsYet": "暂无局面",
-    "noLogsYet": "暂无日志",
-    "adjustSearchCriteria": "调整搜索条件以查看日志",
-    "hintMessage": "提示：寻找局面中的战术机会或模式"
+    "noLogsYet": "暂无日志"
   },
   "repertoire": {
     "maxDepth": "最大深度：",
@@ -1214,12 +999,7 @@
     "analyzing": "正在分析开局库",
     "noMissingMoves": "没有缺失走法",
     "missingMoves": "缺失走法",
-    "refreshMoves": "刷新走法",
-    "variations": "变着",
-    "markAsStartHint": "标记为起始局面",
-    "noMissingMovesFound": "未找到缺失走法",
-    "practicePositions": "练习局面",
-    "practiceLogs": "练习日志"
+    "refreshMoves": "刷新走法"
   },
   "notifications": {
     "failedToOpenFile": "打开文件失败",
@@ -1252,30 +1032,11 @@
       "rapidDesc": "进行节奏紧凑的限时快棋对局",
       "blitzDesc": "进行节奏明快的快棋对局",
       "bulletDesc": "进行极快节奏的超快棋对局"
-    },
-    "tabs": {
-      "local": "本地",
-      "lichess": "Lichess"
-    },
-    "tableHeaders": {
-      "opponent": "对手",
-      "color": "执棋颜色",
-      "result": "结果",
-      "accuracy": "精度",
-      "moves": "走法",
-      "date": "日期",
-      "account": "账户"
-    },
-    "suggestedForYou": "为你推荐",
-    "dailyGoals": "每日目标"
+    }
   },
   "gameInfo": {
     "unknownEvent": "未知赛事",
-    "unknownSite": "未知地点",
-    "unknownElo": "未知等级分",
-    "openingFor": "开局：",
-    "unknownPlaceholder": "?",
-    "unknownDate": "????.??.??"
+    "unknownSite": "未知地点"
   },
   "keybindings": {
     "openFile": "打开文件",
@@ -1321,7 +1082,7 @@
     "annotationMistake": "切换错误着法标注",
     "annotationBlunder": "切换漏着标注",
     "deleteMove": "删除走法",
-    "promoteVariation": "晋升变着",
+    "promoteVariation": "升为变着",
     "deleteVariation": "删除变着",
     "addVariation": "添加变着",
     "collapseVariations": "折叠变着",
@@ -1376,41 +1137,13 @@
     "failedToLoadAnalysisPanels": "加载分析面板失败",
     "failedToLoadGameAnalysis": "加载棋局分析失败",
     "failedToInitializeChessBoard": "初始化棋盘失败",
-    "failedToLoadMobileBoardLayout": "加载移动端棋盘布局失败",
-    "defaultLayout": "默认布局",
-    "unexpectedError": "意外错误：",
-    "invalidMove": "无效着法"
-  },
-  "window": {
-    "minimize": "最小化窗口",
-    "maximize": "最大化窗口",
-    "maximizeRestore": "最大化/还原窗口",
-    "close": "关闭窗口"
+    "failedToLoadMobileBoardLayout": "加载移动端棋盘布局失败"
   },
   "sidebar": {
     "more": "更多"
   },
   "board": {
-    "human": "人类",
-    "moveInput": {
-      "enterMove": "输入着法",
-      "invalidMove": "无效着法"
-    },
-    "choosePromotionPiece": "选择升变棋子："
-  },
-  "train": {
-    "chessMasteryHub": "国际象棋大师中心",
-    "progressTooltip": "进度",
-    "yourProgress": "你的进度",
-    "overallProgress": "总体进度",
-    "streak": "连续打卡",
-    "streakDays": "{{count}} 天",
-    "level": "等级",
-    "totalPoints": "总积分",
-    "beginner": "初级",
-    "intermediate": "中级",
-    "advanced": "高级",
-    "master": "大师"
+    "human": "人类"
   },
   "themes": {
     "preview": {
@@ -1423,7 +1156,7 @@
       "inputs": "输入框",
       "data": "数据",
       "feedback": "反馈",
-      "primaryButton": "主要按钮",
+      "primaryButton": "主按钮",
       "outline": "描边",
       "light": "浅色",
       "subtle": "浅淡",
@@ -1455,7 +1188,7 @@
       "heading1": "一级标题",
       "heading2": "二级标题",
       "heading3": "三级标题",
-      "largeText": "使用字体族 {{fontFamily}} 的大号文本",
+      "largeText": "使用字体 {{fontFamily}} 的大号文本",
       "regularText": "展示默认字体样式的常规文本。",
       "smallDimmedText": "用于次要信息的小号暗淡文本。",
       "monospaceText": "等宽文本：{{fontFamily}}",
@@ -1465,8 +1198,5 @@
       "cardWithShadow": "带阴影的卡片",
       "usingThemeColors": "使用主题颜色与间距"
     }
-  },
-  "about": {
-    "tauriVersion": "Tauri 版本：{{version}}"
   }
 }
