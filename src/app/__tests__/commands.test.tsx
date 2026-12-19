@@ -119,4 +119,26 @@ describe("application command registry", () => {
     const viewGroup = groups.find((group) => group.label === "features.menu.view");
     expect(viewGroup?.options.map((option) => option.id)).toContain("workspace.toggleZenMode");
   });
+
+  test("exposes Fullscreen toggle command in Spotlight and View menu", () => {
+    let toggled = 0;
+    const toggleFullscreen = () => {
+      toggled += 1;
+    };
+
+    const inactiveCommands = buildCommands({ isFullscreen: false, toggleFullscreen });
+    const inactiveFs = inactiveCommands.find((c) => c.id === "workspace.toggleFullscreen");
+    expect(inactiveFs?.label).toBe("Toggle Full Screen");
+    expect(inactiveFs?.disabled).toBe(false);
+    inactiveFs?.action();
+    expect(toggled).toBe(1);
+
+    const activeCommands = buildCommands({ isFullscreen: true, toggleFullscreen });
+    const activeFs = activeCommands.find((c) => c.id === "workspace.toggleFullscreen");
+    expect(activeFs?.label).toBe("Exit Fullscreen");
+
+    const groups = commandsToMenuGroups(inactiveCommands, (shortcut) => shortcut.toUpperCase());
+    const viewGroup = groups.find((group) => group.label === "features.menu.view");
+    expect(viewGroup?.options.map((option) => option.id)).toContain("workspace.toggleFullscreen");
+  });
 });

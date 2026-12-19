@@ -51,6 +51,7 @@ import { keyMapAtom } from "@/state/keybindings";
 import { env } from "@/utils/detectEnvironment";
 import { openFileAndRemember } from "@/utils/files";
 import { formatHotkeyDisplay } from "@/utils/formatHotkey";
+import { getFullscreenState, setFullscreenState, toggleWindowFullscreen } from "@/utils/fullscreen";
 import {
   clearRecentFiles,
   getRecentFiles,
@@ -170,6 +171,7 @@ function RootLayout() {
   const [density] = useAtom(densityAtom);
   const [zenMode, setZenMode] = useAtom(zenModeAtom);
   const zenFullscreen = useAtomValue(zenFullscreenAtom);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const previousFullscreenRef = useRef<boolean | null>(null);
   const [keyMap] = useAtom(keyMapAtom);
   const [recentFiles, setRecentFiles] = useState(() => getRecentFiles());
@@ -178,22 +180,79 @@ function RootLayout() {
     setZenMode((prev) => !prev);
   }, [setZenMode]);
 
+  const toggleFullscreen = useCallback(async () => {
+    previousFullscreenRef.current = null;
+    try {
+      const next = await toggleWindowFullscreen();
+      setIsFullscreen(next);
+    } catch (error) {
+      console.error("Failed to toggle fullscreen:", error);
+    }
+  }, []);
+
+  useEffect(() => {
+    let disposed = false;
+    let unlisten: (() => void) | null = null;
+
+    const syncCurrentFullscreen = async () => {
+      try {
+        const fs = await getFullscreenState();
+        if (!disposed) {
+          setIsFullscreen(fs);
+        }
+      } catch (error) {
+        console.error("Failed to read fullscreen state:", error);
+      }
+    };
+
+    void syncCurrentFullscreen();
+
+    if (env.isDesktop()) {
+      getCurrentWebviewWindow()
+        .onResized(() => {
+          void syncCurrentFullscreen();
+        })
+        .then((cleanup) => {
+          if (disposed) {
+            cleanup();
+            return;
+          }
+          unlisten = cleanup;
+        })
+        .catch((error) => {
+          console.error("Failed to listen for window resize:", error);
+        });
+    } else {
+      const onFullscreenChange = () => {
+        setIsFullscreen(Boolean(document.fullscreenElement));
+      };
+      document.addEventListener("fullscreenchange", onFullscreenChange);
+      unlisten = () => document.removeEventListener("fullscreenchange", onFullscreenChange);
+    }
+
+    return () => {
+      disposed = true;
+      unlisten?.();
+    };
+  }, []);
+
   useEffect(() => {
     if (!env.isDesktop()) return;
 
     const syncFullscreen = async () => {
       try {
-        const webviewWindow = getCurrentWebviewWindow();
         if (zenMode) {
           if (!zenFullscreen) return;
-          const isFs = await webviewWindow.isFullscreen();
+          const isFs = await getFullscreenState();
           previousFullscreenRef.current = isFs;
           if (!isFs) {
-            await webviewWindow.setFullscreen(true);
+            const next = await setFullscreenState(true);
+            setIsFullscreen(next);
           }
         } else if (previousFullscreenRef.current === false) {
           previousFullscreenRef.current = null;
-          await webviewWindow.setFullscreen(false);
+          const next = await setFullscreenState(false);
+          setIsFullscreen(next);
         } else {
           previousFullscreenRef.current = null;
         }
@@ -651,6 +710,7 @@ function RootLayout() {
         [keyMap.OPEN_SETTINGS.keys, () => navigate({ to: "/settings" })],
         [keyMap.SHOW_KEYBINDINGS.keys, () => navigate({ to: "/settings/keyboard-shortcuts" })],
         [keyMap.TOGGLE_HELP.keys, () => navigate({ to: "/settings/keyboard-shortcuts" })],
+        [keyMap.TOGGLE_FULLSCREEN.keys, () => void toggleFullscreen()],
         [keyMap.TOGGLE_ZEN_MODE.keys, toggleZenMode],
       ] as HotkeyItem[],
     [
@@ -662,6 +722,7 @@ function RootLayout() {
       setActiveTab,
       openNewFile,
       handleCloseTab,
+      toggleFullscreen,
       toggleZenMode,
     ],
   );
@@ -807,6 +868,8 @@ function RootLayout() {
         resetWorkspaceLayout: () => {
           window.dispatchEvent(new Event(CUSTOM_EVENTS.WORKSPACE_RESET_LAYOUT));
         },
+        isFullscreen,
+        toggleFullscreen,
         zenMode,
         toggleZenMode,
       }),
@@ -822,6 +885,8 @@ function RootLayout() {
       handleCloseOtherTabs,
       activeBoardCommands,
       getBoardAction,
+      isFullscreen,
+      toggleFullscreen,
       zenMode,
       toggleZenMode,
     ],
