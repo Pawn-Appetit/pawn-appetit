@@ -11,6 +11,8 @@ import {
   IconFileImport,
   IconFocus2,
   IconLayoutSidebar,
+  IconMaximize,
+  IconMinimize,
   IconPlayerPause,
   IconPlayerPlay,
   IconPuzzle,
@@ -54,6 +56,8 @@ export type CommandContext = {
   toggleEngine?: () => void;
   stopEngine?: () => void;
   resetWorkspaceLayout?: () => void;
+  isFullscreen?: boolean;
+  toggleFullscreen?: () => void;
   zenMode?: boolean;
   toggleZenMode?: () => void;
 };
@@ -324,6 +328,21 @@ export function buildAppCommands(ctx: CommandContext): AppCommand[] {
       menuPath: [ctx.t("features.menu.view")],
       icon: IconFocus2,
       action: () => ctx.toggleZenMode?.(),
+    },
+    {
+      id: "workspace.toggleFullscreen",
+      kind: "action",
+      group: "Workspace Actions",
+      label: ctx.isFullscreen
+        ? ctx.t("commands.exitFullscreen", "Exit Fullscreen")
+        : ctx.t("features.menu.toggleFullScreen", "Toggle Full Screen"),
+      description: ctx.t("commands.toggleFullscreenDesc", "Toggle window fullscreen mode"),
+      aliases: ["fullscreen", "full screen", "f11"],
+      shortcut: ctx.keyMap.TOGGLE_FULLSCREEN.keys,
+      disabled: !ctx.toggleFullscreen,
+      menuPath: [ctx.t("features.menu.view")],
+      icon: ctx.isFullscreen ? IconMinimize : IconMaximize,
+      action: () => ctx.toggleFullscreen?.(),
     },
     {
       id: "workspace.resetLayout",

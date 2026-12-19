@@ -484,6 +484,8 @@
   "keybindings.toggleSidebar": "Attiva/disattiva barra laterale",
   "keybindings.toggleNotation": "Attiva/disattiva notazione",
   "keybindings.toggleFullscreen": "Attiva/disattiva schermo intero",
+  "commands.exitFullscreen": "Esci dallo schermo intero",
+  "commands.toggleFullscreenDesc": "Attiva o disattiva la modalità a schermo intero della finestra",
   "keybindings.toggleZenMode": "Attiva/disattiva Zen Mode",
   "commands.exitZenMode": "Esci dalla Zen Mode",
   "commands.toggleZenModeDesc": "Nascondi i pannelli e concentrati sulla scacchiera",
