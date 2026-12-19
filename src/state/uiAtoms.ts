@@ -201,3 +201,4 @@ export const currentPgnOptionsAtom = tabValue(pgnOptionsFamily);
 
 export const sidebarCollapsedAtom = atomWithStorage("ui.sidebar.collapsed", true);
 export const densityAtom = atomWithStorage<"comfortable" | "compact">("ui.density", "comfortable");
+export const zenModeAtom = atom<boolean>(false);

@@ -27,6 +27,7 @@ import {
   enableAllAtom,
   pendingPlayFenAtom,
   tabsAtom,
+  zenModeAtom,
 } from "@/state/atoms";
 import { keyMapAtom } from "@/state/keybindings";
 import { defaultPGN, getPGN } from "@/utils/chess";
@@ -357,6 +358,7 @@ function BoardAnalysis() {
 
   const { layout } = useResponsiveLayout();
   const isMobileLayout = layout.chessBoard.layoutType === "mobile";
+  const zenMode = useAtomValue(zenModeAtom);
 
   return (
     <>
@@ -403,88 +405,89 @@ function BoardAnalysis() {
         <>
           <Portal target="#board" style={{ height: "100%" }}>
             <Stack h="100%" gap={0}>
-              <WorkbenchToolbar
-                title={currentTab?.name ?? t("features.tabs.analysisBoard.title")}
-                dirty={dirty}
-                engineRunning={allEnabled}
-                actions={[
-                  {
-                    id: "import",
-                    label: t("features.menu.importPgn"),
-                    icon: toolbarIcons.import,
-                    onClick: openImport,
-                    primary: true,
-                  },
-                  {
-                    id: "save",
-                    label: t("keybindings.saveFile"),
-                    icon: toolbarIcons.save,
-                    onClick: saveFile,
-                    primary: true,
-                  },
-                  {
-                    id: "engine",
-                    label: allEnabled ? t("common.stop") : t("common.run"),
-                    icon: allEnabled ? toolbarIcons.stopEngine : toolbarIcons.startEngine,
-                    onClick: toggleEngine,
-                    primary: true,
-                  },
-                  {
-                    id: "flip",
-                    label: t("keybindings.flipBoard"),
-                    icon: toolbarIcons.flip,
-                    onClick: flipBoard,
-                    primary: true,
-                  },
-                  {
-                    id: "copyFen",
-                    label: t("keybindings.copyFen"),
-                    icon: toolbarIcons.fen,
-                    onClick: copyFen,
-                    primary: true,
-                  },
-                  {
-                    id: "copyPgn",
-                    label: t("keybindings.copyPgn"),
-                    icon: toolbarIcons.copy,
-                    onClick: copyPgn,
-                    primary: true,
-                  },
-                  {
-                    id: "setup",
-                    label: t("keybindings.setupPosition"),
-                    icon: toolbarIcons.setup,
-                    onClick: setupPosition,
-                    primary: true,
-                  },
-                  {
-                    id: "search",
-                    label: t("commands.searchCurrentPosition", "Search current position"),
-                    icon: toolbarIcons.search,
-                    onClick: () => navigate({ to: "/databases" }),
-                    primary: true,
-                  },
-                  {
-                    id: "snapshot",
-                    label: t("features.board.actions.takeSnapshot"),
-                    icon: toolbarIcons.snapshot,
-                    onClick: takeSnapshot,
-                  },
-                  {
-                    id: "clear",
-                    label: t("features.board.actions.clearDrawings"),
-                    icon: toolbarIcons.clear,
-                    onClick: clearShapes,
-                  },
-                  {
-                    id: "resetLayout",
-                    label: t("commands.resetWorkspaceLayout", "Reset workspace layout"),
-                    icon: toolbarIcons.reset,
-                    onClick: () =>
-                      window.dispatchEvent(new Event(CUSTOM_EVENTS.WORKSPACE_RESET_LAYOUT)),
-                  },
-                ]}
-              />
+              {!zenMode && (
+                <WorkbenchToolbar
+                  title={currentTab?.name ?? t("features.tabs.analysisBoard.title")}
+                  dirty={dirty}
+                  engineRunning={allEnabled}
+                  actions={[
+                    {
+                      id: "import",
+                      label: t("features.menu.importPgn"),
+                      icon: toolbarIcons.import,
+                      onClick: openImport,
+                      primary: true,
+                    },
+                    {
+                      id: "save",
+                      label: t("keybindings.saveFile"),
+                      icon: toolbarIcons.save,
+                      onClick: saveFile,
+                      primary: true,
+                    },
+                    {
+                      id: "engine",
+                      label: allEnabled ? t("common.stop") : t("common.run"),
+                      icon: allEnabled ? toolbarIcons.stopEngine : toolbarIcons.startEngine,
+                      onClick: toggleEngine,
+                      primary: true,
+                    },
+                    {
+                      id: "flip",
+                      label: t("keybindings.flipBoard"),
+                      icon: toolbarIcons.flip,
+                      onClick: flipBoard,
+                      primary: true,
+                    },
+                    {
+                      id: "copyFen",
+                      label: t("keybindings.copyFen"),
+                      icon: toolbarIcons.fen,
+                      onClick: copyFen,
+                      primary: true,
+                    },
+                    {
+                      id: "copyPgn",
+                      label: t("keybindings.copyPgn"),
+                      icon: toolbarIcons.copy,
+                      onClick: copyPgn,
+                      primary: true,
+                    },
+                    {
+                      id: "setup",
+                      label: t("keybindings.setupPosition"),
+                      icon: toolbarIcons.setup,
+                      onClick: setupPosition,
+                      primary: true,
+                    },
+                    {
+                      id: "search",
+                      label: t("commands.searchCurrentPosition", "Search current position"),
+                      icon: toolbarIcons.search,
+                      onClick: () => navigate({ to: "/databases" }),
+                    },
+                    {
+                      id: "snapshot",
+                      label: t("features.board.actions.takeSnapshot"),
+                      icon: toolbarIcons.snapshot,
+                      onClick: takeSnapshot,
+                    },
+                    {
+                      id: "clear",
+                      label: t("features.board.actions.clearDrawings"),
+                      icon: toolbarIcons.clear,
+                      onClick: clearShapes,
+                    },
+                    {
+                      id: "resetLayout",
+                      label: t("commands.resetWorkspaceLayout", "Reset workspace layout"),
+                      icon: toolbarIcons.reset,
+                      onClick: () =>
+                        window.dispatchEvent(new Event(CUSTOM_EVENTS.WORKSPACE_RESET_LAYOUT)),
+                    },
+                  ]}
+                />
+              )}
               <Box flex={1} mih={0}>
                 <ResponsiveBoard
                   practicing={practicing}
@@ -522,14 +525,16 @@ function BoardAnalysis() {
               </Box>
             </Stack>
           </Portal>
-          <Portal target="#engine" style={{ height: "100%" }}>
-            <ResponsiveAnalysisPanels
-              currentTab={currentTabSelected}
-              onTabChange={(v) => setCurrentTabSelected(v || "info")}
-              isRepertoire={isRepertoire}
-              isPuzzle={isPuzzle}
-            />
-          </Portal>
+          {!zenMode && (
+            <Portal target="#engine" style={{ height: "100%" }}>
+              <ResponsiveAnalysisPanels
+                currentTab={currentTabSelected}
+                onTabChange={(v) => setCurrentTabSelected(v || "info")}
+                isRepertoire={isRepertoire}
+                isPuzzle={isPuzzle}
+              />
+            </Portal>
+          )}
         </>
       )}
       <GameNotationWrapper

@@ -3,7 +3,7 @@ import { useMediaQuery } from "@mantine/hooks";
 import { type } from "@tauri-apps/plugin-os";
 import { useAtomValue } from "jotai";
 import { useMemo } from "react";
-import { nativeBarAtom, sidebarCollapsedAtom } from "@/state/atoms";
+import { nativeBarAtom, sidebarCollapsedAtom, zenModeAtom } from "@/state/atoms";
 import { vars } from "@/styles/theme";
 
 // Platform types
@@ -97,6 +97,7 @@ export const useResponsiveLayout: () => {
     const platform = getPlatform();
     const isNative = useAtomValue(nativeBarAtom);
     const sidebarCollapsed = useAtomValue(sidebarCollapsedAtom);
+    const zenMode = useAtomValue(zenModeAtom);
     const smallScreenMax = useMediaQuery(`(width < ${vars.breakpoints.sm})`);
     const largeScreenMax = useMediaQuery(`(width < ${vars.breakpoints.lg})`);
     const extraLargeScreenMax = useMediaQuery(`(width < ${vars.breakpoints.xl})`);
@@ -128,15 +129,21 @@ export const useResponsiveLayout: () => {
         const twoColumnLayoutType: LayoutType = isMobile || largeScreenMax ? "mobile" : "desktop";
 
         // AppShell states
-        const isHeaderCollapsed = menuBarMode === "disabled";
-        const isFooterCollapsed = false;
-        const isNavbarCollapsed = sideBarPosition !== "navbar";
+        const isHeaderCollapsed = menuBarMode === "disabled" || zenMode;
+        const isFooterCollapsed = zenMode;
+        const isNavbarCollapsed = sideBarPosition !== "navbar" || zenMode;
 
         // Layout dimensions
         const headerHeight = isHeaderCollapsed ? "0rem" : "2.3rem";
         const navbarWidth = isNavbarCollapsed ? "0rem" : sidebarCollapsed ? "3.25rem" : "13rem";
-        const footerHeight = sideBarPosition === "footer" ? (isMobile ? "4rem" : "3rem") : "1.5rem";
-        const marginTop = isMobile ? "3rem" : "0rem";
+        const footerHeight = isFooterCollapsed
+            ? "0rem"
+            : sideBarPosition === "footer"
+              ? isMobile
+                  ? "4rem"
+                  : "3rem"
+              : "1.5rem";
+        const marginTop = isMobile && !zenMode ? "3rem" : "0rem";
 
         // Calculated dimensions
         const headerOffset = !isHeaderCollapsed ? headerHeight : "0rem";
@@ -166,7 +173,7 @@ export const useResponsiveLayout: () => {
                 navbar: {
                     width: navbarWidth,
                     breakpoint: "sm",
-                    collapsed: { desktop: false, mobile: true },
+                    collapsed: { desktop: isNavbarCollapsed, mobile: true },
                 },
                 footer: {
                     height: footerHeight,
@@ -229,5 +236,13 @@ export const useResponsiveLayout: () => {
             mainContentHeight,
             performanceMetrics,
         };
-    }, [platform, isNative, sidebarCollapsed, smallScreenMax, extraLargeScreenMax, largeScreenMax]);
+    }, [
+        platform,
+        isNative,
+        sidebarCollapsed,
+        zenMode,
+        smallScreenMax,
+        extraLargeScreenMax,
+        largeScreenMax,
+    ]);
 };

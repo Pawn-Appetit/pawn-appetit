@@ -108,6 +108,7 @@ const baseKeys: Record<string, KeyDef> = {
     TOGGLE_SIDEBAR: { name: "keybindings.toggleSidebar", keys: "mod+\\" },
     TOGGLE_NOTATION: { name: "keybindings.toggleNotation", keys: "mod+n" },
     TOGGLE_FULLSCREEN: { name: "keybindings.toggleFullscreen", keys: "f11" },
+    TOGGLE_ZEN_MODE: { name: "keybindings.toggleZenMode", keys: "alt+z" },
     FOCUS_BOARD: { name: "keybindings.focusBoard", keys: "mod+shift+1" },
     FOCUS_MOVES: { name: "keybindings.focusMoves", keys: "mod+shift+2" },
 

@@ -9,6 +9,7 @@ import {
   IconDeviceFloppy,
   IconFileExport,
   IconFileImport,
+  IconFocus2,
   IconLayoutSidebar,
   IconPlayerPause,
   IconPlayerPlay,
@@ -53,6 +54,8 @@ export type CommandContext = {
   toggleEngine?: () => void;
   stopEngine?: () => void;
   resetWorkspaceLayout?: () => void;
+  zenMode?: boolean;
+  toggleZenMode?: () => void;
 };
 
 export type AppCommand = {
@@ -306,6 +309,21 @@ export function buildAppCommands(ctx: CommandContext): AppCommand[] {
       aliases: ["select engine", "engine settings"],
       icon: IconSettings,
       action: () => ctx.navigate({ to: "/engines" }),
+    },
+    {
+      id: "workspace.toggleZenMode",
+      kind: "action",
+      group: "Workspace Actions",
+      label: ctx.zenMode
+        ? ctx.t("commands.exitZenMode", "Exit Zen Mode")
+        : ctx.t("keybindings.toggleZenMode", "Zen Mode"),
+      description: ctx.t("commands.toggleZenModeDesc", "Hide panels and focus on the board"),
+      aliases: ["zen", "focus", "distraction free", "minimal"],
+      shortcut: ctx.keyMap.TOGGLE_ZEN_MODE.keys,
+      disabled: !ctx.toggleZenMode,
+      menuPath: [ctx.t("features.menu.view")],
+      icon: IconFocus2,
+      action: () => ctx.toggleZenMode?.(),
     },
     {
       id: "workspace.resetLayout",

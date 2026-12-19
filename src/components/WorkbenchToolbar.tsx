@@ -9,6 +9,7 @@ import {
   IconEdit,
   IconEraser,
   IconFileImport,
+  IconFocus2,
   IconPlayerPause,
   IconPlayerPlay,
   IconRotateClockwise,
@@ -45,6 +46,7 @@ export const toolbarIcons = {
   search: <IconDatabaseSearch size="1rem" />,
   clear: <IconEraser size="1rem" />,
   reset: <IconRotateClockwise size="1rem" />,
+  zen: <IconFocus2 size="1rem" />,
 };
 
 export default function WorkbenchToolbar({

@@ -104,4 +104,19 @@ describe("application command registry", () => {
     expect(runningToggle?.label).toBe("Stop engine");
     expect(runningStop?.disabled).toBe(false);
   });
+
+  test("exposes Zen Mode toggle command in Spotlight and View menu", () => {
+    const inactiveCommands = buildCommands({ zenMode: false, toggleZenMode: noop });
+    const inactiveZen = inactiveCommands.find((c) => c.id === "workspace.toggleZenMode");
+    expect(inactiveZen?.label).toBe("Zen Mode");
+    expect(inactiveZen?.disabled).toBe(false);
+
+    const activeCommands = buildCommands({ zenMode: true, toggleZenMode: noop });
+    const activeZen = activeCommands.find((c) => c.id === "workspace.toggleZenMode");
+    expect(activeZen?.label).toBe("Exit Zen Mode");
+
+    const groups = commandsToMenuGroups(inactiveCommands, (shortcut) => shortcut.toUpperCase());
+    const viewGroup = groups.find((group) => group.label === "features.menu.view");
+    expect(viewGroup?.options.map((option) => option.id)).toContain("workspace.toggleZenMode");
+  });
 });

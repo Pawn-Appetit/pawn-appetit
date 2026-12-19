@@ -1,6 +1,6 @@
 import { Divider, Paper, Portal, ScrollArea, Stack } from "@mantine/core";
 import { useNavigate } from "@tanstack/react-router";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { useContext, useRef, useState } from "react";
 import { useStore } from "zustand";
 import ChallengeHistory from "@/components/ChallengeHistory";
@@ -14,6 +14,7 @@ import {
   jumpToNextPuzzleAtom,
   progressivePuzzlesAtom,
   puzzlePlayerRatingAtom,
+  zenModeAtom,
 } from "@/state/atoms";
 import { positionFromFen } from "@/utils/chessops";
 import { logger } from "@/utils/logger";
@@ -53,6 +54,7 @@ function Puzzles({ id }: { id: string }) {
   const [inOrder, setInOrder] = useAtom(inOrderPuzzlesAtom);
   const [jumpToNext, setJumpToNext] = useAtom(jumpToNextPuzzleAtom);
   const [playerRating] = useAtom(puzzlePlayerRatingAtom);
+  const zenMode = useAtomValue(zenModeAtom);
 
   const [showingSolution, setShowingSolution] = useState(false);
   const isShowingSolutionRef = useRef<boolean>(false);
@@ -167,66 +169,70 @@ function Puzzles({ id }: { id: string }) {
         />
       </Portal>
 
-      <Portal target="#training" style={{ height: "100%" }}>
-        <Paper h="100%" withBorder p="md">
-          <PuzzleSettings
-            puzzleDbs={puzzleDbs}
-            selectedDb={selectedDb}
-            onDatabaseChange={handleDatabaseChange}
-            ratingRange={ratingRange}
-            onRatingRangeChange={setRatingRange}
-            minRating={minRating}
-            maxRating={maxRating}
-            dbRatingRange={dbRatingRange}
-            progressive={progressive}
-            onProgressiveChange={setProgressive}
-            hideRating={hideRating}
-            onHideRatingChange={setHideRating}
-            inOrder={inOrder}
-            onInOrderChange={setInOrder}
-          />
-          <Divider my="sm" />
-
-          <PuzzleControls
-            selectedDb={selectedDb}
-            onGeneratePuzzle={handleGeneratePuzzle}
-            onClearSession={handleClearSession}
-            changeCompletion={changeCompletion}
-            currentPuzzle={currentPuzzleData}
-            puzzles={puzzles}
-            jumpToNext={jumpToNext}
-            onJumpToNextChange={setJumpToNext}
-            turnToMove={turnToMove}
-            showingSolution={showingSolution}
-            updateShowingSolution={updateShowingSolution}
-            isShowingSolutionRef={isShowingSolutionRef}
-          />
-          <Divider my="sm" />
-
-          <PuzzleStatistics currentPuzzle={currentPuzzleData} />
-        </Paper>
-      </Portal>
-
-      <Portal target="#moves" style={{ height: "100%" }}>
-        <Stack h="100%" gap="xs">
-          <Paper withBorder p="md" mih="5rem">
-            <ScrollArea h="100%" offsetScrollbars>
-              <ChallengeHistory
-                challenges={puzzles.map((p) => ({
-                  ...p,
-                  label: p.rating.toString(),
-                }))}
-                current={currentPuzzle}
-                select={handleSelectPuzzle}
+      {!zenMode && (
+        <>
+          <Portal target="#training" style={{ height: "100%" }}>
+            <Paper h="100%" withBorder p="md">
+              <PuzzleSettings
+                puzzleDbs={puzzleDbs}
+                selectedDb={selectedDb}
+                onDatabaseChange={handleDatabaseChange}
+                ratingRange={ratingRange}
+                onRatingRangeChange={setRatingRange}
+                minRating={minRating}
+                maxRating={maxRating}
+                dbRatingRange={dbRatingRange}
+                progressive={progressive}
+                onProgressiveChange={setProgressive}
+                hideRating={hideRating}
+                onHideRatingChange={setHideRating}
+                inOrder={inOrder}
+                onInOrderChange={setInOrder}
               />
-            </ScrollArea>
-          </Paper>
-          <Stack flex={1} gap="xs">
-            <GameNotation initialVariationState="variations" />
-            <MoveControls readOnly />
-          </Stack>
-        </Stack>
-      </Portal>
+              <Divider my="sm" />
+
+              <PuzzleControls
+                selectedDb={selectedDb}
+                onGeneratePuzzle={handleGeneratePuzzle}
+                onClearSession={handleClearSession}
+                changeCompletion={changeCompletion}
+                currentPuzzle={currentPuzzleData}
+                puzzles={puzzles}
+                jumpToNext={jumpToNext}
+                onJumpToNextChange={setJumpToNext}
+                turnToMove={turnToMove}
+                showingSolution={showingSolution}
+                updateShowingSolution={updateShowingSolution}
+                isShowingSolutionRef={isShowingSolutionRef}
+              />
+              <Divider my="sm" />
+
+              <PuzzleStatistics currentPuzzle={currentPuzzleData} />
+            </Paper>
+          </Portal>
+
+          <Portal target="#moves" style={{ height: "100%" }}>
+            <Stack h="100%" gap="xs">
+              <Paper withBorder p="md" mih="5rem">
+                <ScrollArea h="100%" offsetScrollbars>
+                  <ChallengeHistory
+                    challenges={puzzles.map((p) => ({
+                      ...p,
+                      label: p.rating.toString(),
+                    }))}
+                    current={currentPuzzle}
+                    select={handleSelectPuzzle}
+                  />
+                </ScrollArea>
+              </Paper>
+              <Stack flex={1} gap="xs">
+                <GameNotation initialVariationState="variations" />
+                <MoveControls readOnly />
+              </Stack>
+            </Stack>
+          </Portal>
+        </>
+      )}
     </>
   );
 }

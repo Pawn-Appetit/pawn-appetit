@@ -85,6 +85,10 @@ export const showPuzzlesInSidebarAtom = atomWithStorage<boolean>(
     },
 );
 
+// Zen Mode preferences
+export const zenHideEvalBarAtom = atomWithStorage<boolean>("zen-hide-eval-bar", true);
+export const zenFullscreenAtom = atomWithStorage<boolean>("zen-fullscreen", false);
+
 // Opening report thresholds
 export const percentageCoverageAtom = atomWithStorage<number>("percentage-coverage", 95);
 export const minimumGamesAtom = atomWithStorage<number>("minimum-games", 5);
