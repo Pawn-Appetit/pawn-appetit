@@ -3,14 +3,6 @@ import type { Piece } from "@lichess-org/chessground/types";
 import { Box, Group, Text } from "@mantine/core";
 import { useElementSize, useHotkeys } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
-import {
-  IconCamera,
-  IconCopy,
-  IconEraser,
-  IconFocus2,
-  IconSwitchVertical,
-  IconTool,
-} from "@tabler/icons-react";
 import { save } from "@tauri-apps/plugin-dialog";
 import { writeFile } from "@tauri-apps/plugin-fs";
 import { makeSquare, type NormalMove, parseSquare, parseUci, type SquareName } from "chessops";
@@ -18,7 +10,6 @@ import { chessgroundDests, chessgroundMove } from "chessops/compat";
 import { makeSan } from "chessops/san";
 import domtoimage from "dom-to-image";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
-import { useContextMenu } from "mantine-contextmenu";
 import { memo, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { match } from "ts-pattern";
@@ -192,7 +183,6 @@ function Board({
   const storeClearShapes = useStore(store, (s) => s.clearShapes);
   const setShapes = useStore(store, (s) => s.setShapes);
   const setFen = useStore(store, (s) => s.setFen);
-  const { showContextMenu } = useContextMenu();
 
   const [pos, error] = positionFromFen(currentNode.fen);
 
@@ -206,7 +196,7 @@ function Board({
   const showCoordinates = useAtomValue(showCoordinatesAtom);
   const isBlindfold = useAtomValue(blindfoldAtom);
   const setBlindfold = useSetAtom(blindfoldAtom);
-  const [zenMode, setZenMode] = useAtom(zenModeAtom);
+  const zenMode = useAtomValue(zenModeAtom);
   const zenHideEvalBar = useAtomValue(zenHideEvalBarAtom);
   const showEvalBar = !(zenMode && zenHideEvalBar);
   const { ref: boardAreaRef, width: boardAreaWidth, height: boardAreaHeight } = useElementSize();
@@ -231,15 +221,6 @@ function Board({
   const localTakeSnapshot = async () => {
     await saveBoardSnapshot(boardRef);
   };
-
-  const copyCurrentFen = useCallback(async () => {
-    await navigator.clipboard.writeText(currentNode.fen);
-    notifications.show({
-      title: t("keybindings.copyFen"),
-      message: t("Copied FEN to clipboard"),
-      color: "green",
-    });
-  }, [currentNode.fen, t]);
 
   const keyMap = useAtomValue(keyMapAtom);
   useHotkeys([
@@ -615,46 +596,7 @@ function Board({
                   (clearShapes ?? storeClearShapes)();
                 }
               }}
-              onContextMenu={showContextMenu([
-                {
-                  key: "copy-fen",
-                  icon: <IconCopy size={16} />,
-                  title: t("keybindings.copyFen"),
-                  onClick: copyCurrentFen,
-                },
-                {
-                  key: "flip-board",
-                  icon: <IconSwitchVertical size={16} />,
-                  title: t("keybindings.flipBoard"),
-                  onClick: toggleOrientation ?? localToggleOrientation,
-                },
-                {
-                  key: "clear-annotations",
-                  icon: <IconEraser size={16} />,
-                  title: t("features.board.actions.clearDrawings"),
-                  onClick: clearShapes ?? storeClearShapes,
-                },
-                {
-                  key: "setup-position",
-                  icon: <IconTool size={16} />,
-                  title: t("keybindings.setupPosition"),
-                  onClick: toggleEditingMode,
-                },
-                {
-                  key: "snapshot",
-                  icon: <IconCamera size={16} />,
-                  title: t("features.board.actions.takeSnapshot"),
-                  onClick: takeSnapshot ?? localTakeSnapshot,
-                },
-                {
-                  key: "zen-mode",
-                  icon: <IconFocus2 size={16} />,
-                  title: zenMode
-                    ? t("commands.exitZenMode", "Exit Zen Mode")
-                    : t("keybindings.toggleZenMode", "Zen Mode"),
-                  onClick: () => setZenMode((prev) => !prev),
-                },
-              ])}
+              onContextMenu={(e) => e.preventDefault()}
               onWheel={(e) => {
                 if (enableBoardScroll) {
                   if (e.deltaY > 0) {
