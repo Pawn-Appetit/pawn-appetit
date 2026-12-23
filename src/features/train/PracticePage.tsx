@@ -68,7 +68,6 @@ export default function PracticePage() {
     selectedExercise,
     currentFen,
     setCurrentFen,
-    updateExerciseFen,
     message,
     playerMoveCount: _playerMoveCount,
     resetCounter,
@@ -184,18 +183,10 @@ export default function PracticePage() {
     if (idx < selectedCategory.exercises.length - 1) {
       const next = selectedCategory.exercises[idx + 1];
       handleExerciseSelect(next);
-      updateExerciseFen(next.gameData.fen);
     } else {
       navigate({ to: "/train" });
     }
-  }, [
-    selectedCategory,
-    selectedExercise,
-    handleExerciseSelect,
-    updateExerciseFen,
-    navigate,
-    resetTimer,
-  ]);
+  }, [selectedCategory, selectedExercise, handleExerciseSelect, navigate, resetTimer]);
 
   const handleRetry = useCallback(() => {
     setFeedback(null);
