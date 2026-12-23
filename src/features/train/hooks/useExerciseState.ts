@@ -6,6 +6,7 @@ interface ExerciseBase {
     title: string | { default: string };
     description: string | { default: string };
     fen?: string;
+    gameData?: { fen?: string };
     stepsCount?: number;
 }
 
@@ -22,6 +23,16 @@ interface UseExerciseStateOptions {
         evaluation: MoveEvaluation,
     ) => void;
     completeOnCorrectMove?: boolean;
+}
+
+/**
+ * Gets the position an exercise starts from
+ * @param exercise The exercise, which keeps its FEN either at the top level or in `gameData`
+ * @param initialFen The FEN to use when the exercise has none
+ * @returns The starting FEN
+ */
+function getExerciseFen(exercise: ExerciseBase | undefined, initialFen: string): string {
+    return exercise?.fen || exercise?.gameData?.fen || initialFen;
 }
 
 /**
@@ -80,7 +91,7 @@ export function useExerciseState<T extends ExerciseBase, C extends CategoryBase>
         (category: C | null) => {
             setSelectedCategory(category);
             setSelectedExercise(null);
-            const newFen = category?.exercises[0]?.fen || initialFen;
+            const newFen = getExerciseFen(category?.exercises[0], initialFen);
             setCurrentFen(newFen);
             setStartingFen(newFen);
             resetState();
@@ -91,7 +102,7 @@ export function useExerciseState<T extends ExerciseBase, C extends CategoryBase>
     const handleExerciseSelect = useCallback(
         (exercise: T) => {
             setSelectedExercise(exercise);
-            const newFen = exercise?.fen || initialFen;
+            const newFen = getExerciseFen(exercise, initialFen);
             setCurrentFen(newFen);
             setStartingFen(newFen);
             resetState();
@@ -196,13 +207,6 @@ export function useExerciseState<T extends ExerciseBase, C extends CategoryBase>
         resetState();
     }, [startingFen, resetState]);
 
-    const updateExerciseFen = useCallback((fen: string | undefined) => {
-        if (fen) {
-            setCurrentFen(fen);
-            setStartingFen(fen);
-        }
-    }, []);
-
     const clearSelection = useCallback(() => {
         setSelectedCategory(null);
         setSelectedExercise(null);
@@ -222,7 +226,6 @@ export function useExerciseState<T extends ExerciseBase, C extends CategoryBase>
         resetCounter,
 
         setCurrentFen,
-        updateExerciseFen,
         handleCategorySelect,
         handleExerciseSelect,
         handleMove,
