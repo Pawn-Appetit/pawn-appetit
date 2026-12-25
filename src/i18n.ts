@@ -19,6 +19,7 @@ import ru from "./locales/ru";
 import tr from "./locales/tr";
 import uk from "./locales/uk";
 import zh from "./locales/zh";
+import zh_TW from "./locales/zh-TW";
 import {
     createBytesFormatter,
     createBytesLongFormatter,
@@ -55,6 +56,7 @@ const resources = {
     "tr-TR": tr,
     "uk-UA": uk,
     "zh-CN": zh,
+    "zh-TW": zh_TW,
     "ar-SA": ar,
 };
 
