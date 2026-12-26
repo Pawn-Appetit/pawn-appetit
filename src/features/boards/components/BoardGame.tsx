@@ -722,10 +722,11 @@ function BoardGame() {
   }, [activeTabData]);
 
   useEffect(() => {
-    if (pos?.isEnd()) {
+    // Threefold repetition and the 50-move rule only set the result, isEnd() doesn't cover them
+    if (pos?.isEnd() || (gameState === "playing" && headers.result !== "*")) {
       setGameState("gameOver");
     }
-  }, [pos, setGameState]);
+  }, [pos, gameState, headers.result, setGameState]);
 
   useEffect(() => {
     // Only request engine moves when game is actively playing
@@ -978,6 +979,7 @@ function BoardGame() {
         (newPlayers.black.type === "human"
           ? newPlayers.black.name
           : newPlayers.black.engine?.name) ?? "?",
+      result: "*",
       time_control: undefined,
       orientation:
         newPlayers.white.type === "human" && newPlayers.black.type === "engine"
