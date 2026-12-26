@@ -131,6 +131,7 @@ const LANGUAGE_INFO: LanguageMapping = {
     hy: { emoji: "🇦🇲", nativeName: "Հայերեն", englishName: "Armenian" },
     be: { emoji: "🇧🇾", nativeName: "Беларуская", englishName: "Belarusian" },
     zh: { emoji: "🇨🇳", nativeName: "中文", englishName: "Chinese" },
+    "zh-TW": { emoji: "🌐", nativeName: "繁體中文", englishName: "Traditional Chinese" },
     de: { emoji: "🇩🇪", nativeName: "Deutsch", englishName: "German" },
     "en-US": { emoji: "🇺🇸", nativeName: "English US", englishName: "English US" },
     "en-GB": { emoji: "🇬🇧", nativeName: "English UK", englishName: "English UK" },
