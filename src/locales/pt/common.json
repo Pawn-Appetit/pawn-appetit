@@ -25,16 +25,22 @@
     "cancel": "Cancelar",
     "cannotUndo": "Esta ação não pode ser desfeita.",
     "nameAlreadyUsed": "Nome já usado",
+    "pathAlreadyUsed": "Caminho já usado",
     "requireName": "Nome é obrigatório",
     "requirePath": "Caminho é obrigatório",
     "pgnFile": "Ficheiro PGN",
+    "pgnFiles": "Ficheiros PGN",
     "pgnGame": "Jogo PGN",
+    "or": "Ou",
+    "clickToSelectPGN": "Clica para selecionar um ficheiro PGN",
+    "clickToSelectMultiplePGN": "Clica para selecionar ficheiros PGN (é possível selecionar vários)",
+    "multipleFiles": "{{count}} ficheiros selecionados",
     "size": "Tamanho",
     "generalSettings": "Configurações gerais",
     "data": "Dados",
     "games": {
-      "one": "{{count}} jogo",
-      "other": "{{count}} jogos"
+      "one": "{{count, number}} jogo",
+      "other": "{{count, number}} jogos"
     },
     "edit": "Editar",
     "enterFileName": "Insira o nome do ficheiro",
@@ -44,13 +50,49 @@
     "incorrect": "Incorreto",
     "run": "Executar",
     "stop": "Parar",
-    "engine": "Engine"
+    "engine": "Engine",
+    "unsavedChanges": {
+      "title": "Alterações por guardar",
+      "desc": "Tens alterações por guardar. Queres guardá-las antes de fechar?",
+      "saveAndClose": "Guardar e fechar",
+      "closeWithoutSaving": "Fechar sem guardar"
+    },
+    "loading": "A carregar...",
+    "grid": "Grelha",
+    "table": "Tabela",
+    "sort": "Ordenar",
+    "sortDirection": "Sentido da ordenação",
+    "view": "Vista",
+    "continue": "Continuar",
+    "review": "Rever",
+    "noGameSelected": "Nenhum jogo selecionado",
+    "importMore": "Importar mais",
+    "close": "Fechar",
+    "import": "Importar",
+    "all": "Todos",
+    "convert": "Converter",
+    "copied": "Copiado",
+    "copy": "Copiar",
+    "update": "Atualizar",
+    "reload": "Recarregar",
+    "reloadFile": "Recarregar ficheiro",
+    "namePlaceholder": "Nome",
+    "details": "Detalhes",
+    "fileSavedSuccessfully": "Ficheiro guardado com sucesso",
+    "failedToSaveFile": "Falha ao guardar o ficheiro",
+    "puzzlesGeneratedSuccessfully": "{{count}} puzzles gerados com sucesso",
+    "failedToGeneratePuzzles": "Falha ao gerar puzzles",
+    "generatePuzzles": "Gerar puzzles"
   },
   "chess": {
     "checkmate": "Chequemate",
     "stalemate": "Rei afogado",
     "white": "Brancas",
     "black": "Pretas",
+    "random": "Aleatório",
+    "any": "Qualquer",
+    "player": "Jogador",
+    "opponent": "Adversário",
     "goMode": {
       "time": "Tempo",
       "depth": "Profundidade",
@@ -58,8 +100,11 @@
       "infinite": "Infinito"
     },
     "annotate": {
+      "none": "Nenhum",
       "brilliant": "Brilhante",
+      "great": "Ótima",
       "good": "Bom",
+      "best": "Melhor",
       "interesting": "Interessante",
       "dubious": "Dúbio",
       "mistake": "Erro",
@@ -90,7 +135,247 @@
       "rapid": "Semi-Rápidas",
       "classical": "Clássicas",
       "correspondence": "Correspondência"
+    },
+    "outcome": {
+      "outcome": "Resultado",
+      "selectOutcome": "Selecionar resultado",
+      "draw": "Empate",
+      "whiteWins": "Brancas ganham",
+      "blackWins": "Pretas ganham",
+      "unknown": "Desconhecido"
+    },
+    "opening": {
+      "emptyBoard": "Tabuleiro vazio",
+      "startingPosition": "Posição inicial"
+    },
+    "fen": {
+      "start": "Início",
+      "empty": "Vazio",
+      "whiteToMove": "Brancas jogam",
+      "blackToMove": "Pretas jogam"
+    },
+    "pieceChars": {
+      "k": "R",
+      "q": "D",
+      "r": "T",
+      "b": "B",
+      "n": "C"
+    },
+    "errors": {
+      "emptyBoard": "Tabuleiro vazio",
+      "invalidKings": "Número de reis inválido",
+      "oppositeCheck": "Xeque ao lado contrário",
+      "pawnsOnBackrank": "Peões na última fila",
+      "invalidBoard": "Tabuleiro inválido",
+      "invalidCastlingRights": "Direitos de roque inválidos",
+      "invalidEpSquare": "Casa en passant inválida",
+      "invalidFen": "FEN inválido",
+      "invalidFullmoves": "Número de jogada inválido",
+      "invalidHaldmoves": "Número de meias-jogadas inválido",
+      "invalidPockets": "Reservas inválidas",
+      "invalidRemainingChecks": "Xeques restantes inválidos",
+      "invalidTurn": "Vez de jogar inválida",
+      "unknown": "Erro desconhecido"
     }
+  },
+  "error": {
+    "title": "Ocorreu um erro",
+    "unexpectedError": "Erro inesperado:",
+    "copyStackTrace": "Copiar o stack trace",
+    "reportPrompt": "Comunica isto no",
+    "reportOr": "ou no"
+  },
+  "analysis": {
+    "noEnginesInstalled": "Não há engines instalados.",
+    "addEngine": "Adiciona um engine",
+    "first": "primeiro.",
+    "checkOpponentThreat": "Ver a ameaça do adversário",
+    "engineSpeed": "A velocidade a que o engine está a correr",
+    "killEngine": "Matar engine",
+    "enableWDL": "Ativar WDL"
+  },
+  "logs": {
+    "filterAll": "Todos",
+    "filterGUI": "GUI",
+    "filterEngine": "Engine",
+    "noEnginesLoaded": "Nenhum engine carregado",
+    "noLogsFor": "Sem registos para",
+    "engine": "engine"
+  },
+  "moves": {
+    "transposition": "Transposição"
+  },
+  "game": {
+    "timeSettings": "Definições de tempo",
+    "timeControl": "Tempo",
+    "unlimited": "Ilimitado",
+    "time": "Tempo",
+    "increment": "Incremento",
+    "sameTimeControl": "Mesmo controlo de tempo",
+    "noEnginesAvailable": "Nenhum engine de xadrez disponível",
+    "noEnginesAvailableDesc": "Não há nenhum engine de xadrez instalado ou detetado no teu sistema. Para jogares contra um engine, tens de instalar um primeiro.",
+    "installEngine": "Instalar engine",
+    "selectEngine": "Selecionar engine",
+    "openingFor": "abertura para",
+    "startingPosition": "Posição inicial",
+    "fen": "Posição FEN",
+    "fenDescription": "Introduz uma posição FEN ou deixa vazio para a posição inicial normal",
+    "applyFen": "Aplicar FEN",
+    "resetFen": "Repor a posição inicial",
+    "invalidFen": "Posição FEN inválida"
+  },
+  "databases": {
+    "selectDatabasePrompt": "Seleciona uma base de dados",
+    "doubleclickTip": "Faz duplo clique numa base de dados para a selecionar",
+    "loadError": "Erro ao carregar a base de dados",
+    "reason": "Motivo",
+    "checkFileError": "Verifica se o ficheiro existe e se tens permissão para o ler",
+    "noTournamentSelected": "Nenhum torneio selecionado",
+    "noPlayerSelected": "Nenhum jogador selecionado",
+    "processingPlayerData": "A processar os dados do jogador",
+    "searchPlaceholder": "Pesquisar bases de dados...",
+    "noDatabasesFound": "Nenhuma base de dados encontrada",
+    "player1": "Jogador 1",
+    "player2": "Jogador 2",
+    "on": "Ligado",
+    "off": "Desligado",
+    "analyzeGame": "Analisar jogo",
+    "deleteGame": "Eliminar jogo",
+    "fideInfo": {
+      "title": "Informação FIDE do jogador",
+      "sex": "Sexo: {{sex}}",
+      "born": "Nascimento: {{birthday}}",
+      "standard": "Clássico",
+      "rapid": "Rápidas",
+      "blitz": "Blitz"
+    },
+    "playerTable": {
+      "minElo": "ELO mínimo",
+      "maxElo": "ELO máximo"
+    },
+    "tournamentCard": {
+      "tabs": {
+        "games": "Jogos",
+        "leaderboard": "Classificação"
+      }
+    }
+  },
+  "accounts": {
+    "title": "Contas",
+    "viewDatabases": "Ver bases de dados de jogadores",
+    "processingGames": "A processar jogos...",
+    "databaseLoadError": "Erro ao carregar a base de dados",
+    "searchPlaceholder": "Pesquisar contas...",
+    "addAccount": "Adicionar conta",
+    "name": "Nome",
+    "website": "Site",
+    "username": "Nome de utilizador",
+    "loginWithBrowser": "Iniciar sessão com o navegador",
+    "loginWithBrowserDesc": "Permite transferir jogos mais depressa",
+    "selectPlayer": "Selecionar jogador",
+    "enterUsername": "Introduz o teu nome de utilizador",
+    "noAccountsFound": "Nenhuma conta encontrada",
+    "personalCard": {
+      "fideInfo": "Informação FIDE",
+      "tabs": {
+        "overview": "Resumo",
+        "ratings": "Classificações",
+        "openings": "Aberturas"
+      }
+    },
+    "dateRange": {
+      "allTime": "Desde sempre"
+    },
+    "selector": {
+      "allWebsites": "Todos os sites",
+      "allAccounts": "Todas as contas",
+      "website": "Site",
+      "account": "Conta"
+    },
+    "overview": {
+      "clickToSeeMonthDetails": "Clica para ver os detalhes do mês",
+      "clickToReturnToYears": "Clica para voltar à vista de anos"
+    },
+    "accountCard": {
+      "mainAccount": "Conta principal",
+      "setAsMainAccount": "Definir como conta principal",
+      "updateStats": "Atualizar estatísticas",
+      "downloadGames": "Transferir jogos",
+      "removeAccount": "Remover conta",
+      "downloaded": "Transferidos",
+      "gamesCount": "{{count}} jogos",
+      "editName": "Editar nome",
+      "lastUpdate": "Última atualização",
+      "saveChanges": "Guardar alterações",
+      "cancelEdit": "Cancelar edição"
+    }
+  },
+  "practice": {
+    "noPositionsYet": "ainda sem posições",
+    "noLogsYet": "Ainda sem registos",
+    "adjustSearchCriteria": "Ajusta os critérios de pesquisa para veres registos",
+    "hintMessage": "Dica: procura oportunidades táticas ou padrões na posição"
+  },
+  "repertoire": {
+    "maxDepth": "Profundidade máxima:",
+    "totalMoves": "Total de jogadas:",
+    "analyzing": "A analisar o repertório",
+    "noMissingMoves": "Sem jogadas em falta",
+    "missingMoves": "Jogadas em falta",
+    "refreshMoves": "Atualizar jogadas",
+    "variations": "Variantes",
+    "markAsStartHint": "Marcar como posição inicial",
+    "noMissingMovesFound": "Não foram encontradas jogadas em falta",
+    "practicePositions": "Posições de prática",
+    "practiceLogs": "Registos de prática"
+  },
+  "notifications": {
+    "failedToOpenFile": "Falha ao abrir o ficheiro",
+    "newVersionAvailable": "Nova versão disponível",
+    "updating": "A atualizar",
+    "downloadingUpdate": "A transferir e instalar a atualização...",
+    "clearAllData": "Limpar todos os dados",
+    "dataCleared": "Dados limpos",
+    "dataClearedMessage": "Todos os dados guardados foram limpos. A aplicação vai ser recarregada.",
+    "failedToClearData": "Falha ao limpar os dados",
+    "openingLogs": "A abrir os registos",
+    "failedToOpenLogFile": "Falha ao abrir o ficheiro de registo",
+    "aboutTitle": "Pawn Appétit",
+    "menuError": "Erro do menu",
+    "failedToCreateMenu": "Falha ao criar o menu da aplicação",
+    "versionReadyToInstall": "A versão {{version}} está pronta a instalar",
+    "updatingApplication": "A atualizar a aplicação",
+    "updateCompleted": "Atualização concluída",
+    "appWillRestart": "A aplicação vai reiniciar para aplicar a atualização",
+    "updateFailed": "A atualização falhou"
+  },
+  "dashboard": {
+    "noMainAccount": "Sem conta principal",
+    "suggestions": {
+      "analyzeLastGame": "Analisa o teu último jogo",
+      "exploreOpenings": "Explora aberturas populares"
+    },
+    "timeControlCards": {
+      "classicalDesc": "Joga partidas de xadrez clássico",
+      "rapidDesc": "Joga partidas rápidas",
+      "blitzDesc": "Joga partidas de blitz",
+      "bulletDesc": "Joga partidas de bullet ultrarrápidas"
+    },
+    "tabs": {
+      "local": "Local",
+      "lichess": "Lichess"
+    },
+    "tableHeaders": {
+      "opponent": "Adversário",
+      "color": "Cor",
+      "result": "Resultado",
+      "accuracy": "Precisão",
+      "moves": "Jogadas",
+      "date": "Data",
+      "account": "Conta"
+    },
+    "suggestedForYou": "Sugerido para ti",
+    "dailyGoals": "Objetivos diários"
   },
   "features": {
     "richText": {
@@ -111,29 +396,104 @@
       "removeLink": "Remover link"
     },
     "menu": {
+      "pawnAppetit": "Pawn Appétit",
+      "quit": "Sair do Pawn Appétit",
       "file": "Ficheiro",
       "newTab": "Novo separador",
+      "newAnalysisBoard": "Novo tabuleiro de análise",
+      "newPlayBoard": "Novo tabuleiro de jogo",
       "openFile": "Abrir ficheiro",
+      "importPgn": "Importar PGN",
+      "settings": "Definições",
       "exit": "Sair",
+      "edit": "Editar",
+      "undo": "Anular",
+      "redo": "Refazer",
+      "cut": "Cortar",
+      "copy": "Copiar",
+      "paste": "Colar",
+      "selectAll": "Selecionar tudo",
       "view": "Ver",
+      "commandPalette": "Paleta de comandos",
       "reload": "Recarregar",
+      "forceReload": "Forçar recarregamento",
+      "go": "Ir",
+      "goToDashboard": "Ir para o painel",
+      "goToBoards": "Ir para os tabuleiros",
+      "goToAccounts": "Ir para as contas",
+      "goToFiles": "Ir para os ficheiros",
+      "goToDatabases": "Ir para as bases de dados",
+      "goToEngines": "Ir para os engines",
+      "goToSettings": "Ir para as definições",
+      "goToKeyboardShortcuts": "Ir para os atalhos de teclado",
+      "window": "Janela",
+      "minimize": "Minimizar",
+      "zoom": "Zoom",
+      "toggleFullScreen": "Alternar ecrã inteiro",
+      "closeTab": "Fechar separador",
+      "closeAllTabs": "Fechar todos os separadores",
       "help": "Ajuda",
       "documentation": "Documentação",
+      "reportIssue": "Comunicar problema",
       "clearSavedData": "Limpar dados guardados",
       "openLogs": "Abrir logs",
       "checkUpdate": "Verificar atualizações",
-      "about": "Sobre"
+      "about": "Sobre",
+      "markAsStart": "Marcar como início",
+      "promoteToMainLine": "Promover a linha principal",
+      "promoteVariation": "Promover variante",
+      "copyVariationPGN": "Copiar PGN da variante",
+      "deleteMove": "Eliminar jogada",
+      "goToTrain": "Ir para Aprender"
+    },
+    "updater": {
+      "newVersionAvailable": "Nova versão disponível",
+      "versionInfo": "A versão {{version}} já está disponível",
+      "prereleaseWarning": "Versão de pré-lançamento",
+      "prereleaseDescription": "Esta é uma versão de pré-lançamento e pode ter erros ou funcionalidades inacabadas.",
+      "releaseNotes": "Novidades:",
+      "viewFullNotes": "Ver as notas de versão completas",
+      "publishedAt": "Publicada: {{date}}",
+      "skipVersion": "Saltar esta versão",
+      "remindLater": "Lembrar-me mais tarde",
+      "updating": "A atualizar...",
+      "updateNow": "Atualizar agora",
+      "updateFailed": "A atualização falhou",
+      "updateCompleted": "Atualização concluída",
+      "checkingForUpdates": "A procurar atualizações",
+      "noUpdatesAvailable": "Não há atualizações disponíveis"
     },
     "sidebar": {
+      "dashboard": "Painel",
       "board": "Tabuleiro",
       "accounts": "Utilizador",
       "files": "Ficheiros",
       "databases": "Bases de dados",
       "engines": "Engines",
-      "settings": "Configurações"
+      "puzzles": "Puzzles",
+      "train": "Treinar",
+      "settings": "Configurações",
+      "keyboardShortcuts": "Atalhos de teclado",
+      "quickPlay": "Jogo rápido",
+      "quickAnalyze": "Análise rápida",
+      "quickPuzzles": "Puzzles rápidos"
+    },
+    "shortcuts": {
+      "title": "Atalhos de teclado",
+      "helpTitle": "Mostrar a ajuda dos atalhos de teclado"
     },
     "dashboard": {
+      "welcome": {
+        "firstOpen": "Bem-vindo ao Pawn Appétit!",
+        "back": "Bem-vindo de volta",
+        "desc": "Pronto para a tua próxima melhor jogada?"
+      },
       "cards": {
+        "learn": {
+          "title": "Aprender xadrez",
+          "desc": "Lições interativas para aprender xadrez, do básico às estratégias avançadas",
+          "button": "Começar a aprender"
+        },
         "playChess": {
           "title": "Jogar xadrez",
           "desc": "Jogue contra um engine ou um amigo",
@@ -149,19 +509,126 @@
           "desc": "Importar game de um ficheiro PGN",
           "button": "Importar"
         },
+        "analyze": {
+          "title": "Análise do tabuleiro",
+          "desc": "Analisa posições, jogos e variantes com engines de xadrez potentes.",
+          "button": "Analisar"
+        },
+        "database": {
+          "title": "Acesso a bases de dados",
+          "desc": "Explora bases de dados de xadrez extensas e estuda jogos de mestres para aprofundares o teu conhecimento.",
+          "button": "Explorar"
+        },
+        "engine": {
+          "title": "Integração de engines",
+          "desc": "Adiciona e gere vários engines de xadrez para personalizares a tua configuração de análise e ganhares flexibilidade.",
+          "button": "Gerir"
+        },
         "puzzle": {
           "title": "Puzzles",
           "desc": "Treinar habilidades de xadrez",
           "button": "Treinar"
+        },
+        "account": {
+          "title": "Contas",
+          "desc": "Importa os teus jogos e estatísticas ligando a tua conta Chess.com ou Lichess, para uma análise personalizada.",
+          "button": "Ligar"
+        },
+        "import": {
+          "title": "Importar",
+          "desc": "Carrega e edita ficheiros PGN para analisares os teus próprios jogos ou estudares posições específicas com controlo total.",
+          "button": "Importar"
         }
       }
     },
     "tabs": {
-      "newTab": "Novo separador"
+      "newTab": "Novo separador",
+      "limitReached": "Número máximo de separadores atingido",
+      "limitReachedDesc": "Podes ter até {{max}} separadores abertos ao mesmo tempo. Fecha alguns separadores antes de abrires novos.",
+      "maxTabsReached": "Atingido o máximo de {{max}} separadores",
+      "playChess": {
+        "title": "Jogar uma partida",
+        "desc": "Desafia um engine ou um amigo",
+        "button": "Jogar agora"
+      },
+      "analysisBoard": {
+        "title": "Tabuleiro de análise",
+        "desc": "Analisa um jogo ou uma posição",
+        "button": "Analisar"
+      },
+      "importGame": {
+        "title": "Importar jogo",
+        "desc": "Importa um jogo a partir de um PGN",
+        "button": "Importar jogo",
+        "url": "URL do jogo (lichess ou chess.com)",
+        "saveToCollection": "Guardar na coleção",
+        "online": "Online",
+        "importing": "A importar...",
+        "import": "Importar",
+        "importComplete": "Importação concluída",
+        "gamesImported": {
+          "one": "{{count}} jogo importado",
+          "other": "{{count}} jogos importados"
+        },
+        "errorCount": {
+          "one": "{{count}} erro",
+          "other": "{{count}} erros"
+        },
+        "allGamesImported": "Todos os jogos foram importados com sucesso!",
+        "partialImport": "{{imported}} de {{total}} jogos importados com sucesso",
+        "showErrors": "Mostrar erros",
+        "fileError": "Erro no ficheiro: {{file}}",
+        "generalError": "Erro de importação",
+        "gameError": "Erro no jogo {{gameIndex}}",
+        "importedFiles": "Ficheiros importados",
+        "analyzeFile": "Analisar"
+      },
+      "puzzle": {
+        "title": "Puzzles",
+        "desc": "Treina as tuas capacidades de xadrez",
+        "button": "Resolver agora"
+      }
     },
     "board": {
+      "actions": {
+        "togglePawnStructureView": "Alternar a vista da estrutura de peões",
+        "takeSnapshot": "Tirar captura",
+        "analyzeGame": "Analisar jogo",
+        "playFromHere": "Jogar a partir daqui",
+        "clearDrawings": "Limpar desenhos",
+        "editPosition": "Editar posição",
+        "savePGN": "Guardar PGN ({{key}})",
+        "addGame": "Adicionar jogo",
+        "flipBoard": "Virar tabuleiro ({{key}})",
+        "takeBack": "Voltar atrás"
+      },
       "tabs": {
         "practice": "Prática",
+        "graph": {
+          "label": "Grafo",
+          "CenterGraph": "Centrar na jogada atual",
+          "MainLineOnly": "Alternar a vista só da linha principal",
+          "Transpositions": "Mostrar/ocultar ligações de transposição",
+          "SearchPlaceholder": "Pesquisar jogadas, comentários, anotações...",
+          "ZoomIn": "Aumentar zoom",
+          "ZoomOut": "Diminuir zoom",
+          "FitToScreen": "Ajustar o grafo ao ecrã",
+          "ToggleOrientation": "Alternar entre disposição horizontal / vertical",
+          "ExpandAll": "Expandir todos os ramos",
+          "CollapseAll": "Recolher variantes",
+          "ShowEval": "Mostrar as avaliações do engine",
+          "ShowMastery": "Mostrar o mapa de calor do domínio na prática",
+          "ShowMissingMoves": "Mostrar as jogadas em falta no repertório",
+          "ToggleMinimap": "Mostrar/ocultar minimapa",
+          "ExportSvg": "Exportar grafo como SVG",
+          "Options": "Opções de apresentação do grafo",
+          "RootLabel": "Início",
+          "CollapseBranch": "Recolher ramo",
+          "ExpandBranch": "Expandir ramo",
+          "MissingMoveHint": "Clica para adicionar esta jogada ao repertório",
+          "Games": "jogos",
+          "NoMatches": "Sem correspondências"
+        },
         "analysis": "Análise",
         "database": "Base de dados",
         "annotate": "Anotar",
@@ -180,7 +647,11 @@
         "showLogs": "Mostrar logs",
         "practicedAll1": "Já praticaste todas as posições.",
         "practicedAll2": "A próxima revisão é em",
-        "correctMoveWas": "A jogada correta era {{move}}"
+        "correctMoveWas": "A jogada correta era {{move}}",
+        "resetOpeningData": {
+          "title": "Repor dados da abertura",
+          "desc": "Tens a certeza de que queres repor os dados da abertura de \"{{fileName}}\"? Todo o progresso de aprendizagem será perdido."
+        }
       },
       "analysis": {
         "engines": "Engines",
@@ -203,13 +674,14 @@
         "annotateNoveltiesDesc": "Adicionar comentário na primeira posição que não está na base de dados.",
         "analyze": "Analisar",
         "advantage": "Vantagem",
-        "accuracy": "Precisão"
+        "accuracy": "Precisão",
+        "enableWDL": "Tens de ativar UCI_ShowWDL nas definições do engine para usar esta funcionalidade."
       },
       "database": {
         "local": "Local",
         "lichessAll": "Lichess All",
         "lichessMaster": "Lichess Masters",
-        "matches": "{{matches}} jogos",
+        "matches": "{{matches, number}} jogos",
         "stats": "Estatísticas",
         "games": "Jogos",
         "options": "Configurações",
@@ -220,19 +692,79 @@
         "timeControl": "Controle de tempo",
         "averageRating": "Classificação média",
         "fitToPage": "Fit",
-        "noGames": "No games match this search",
-        "showingSubset": "Showing the first {{shown}} of {{total}} matching games",
-        "viewBoards": "Show positions",
-        "viewList": "Show list"
+        "noGames": "Nenhum jogo corresponde a esta pesquisa",
+        "showingSubset": "A mostrar os primeiros {{shown}} de {{total}} jogos correspondentes",
+        "viewBoards": "Mostrar posições",
+        "viewList": "Mostrar lista"
       },
       "annotate": {
         "writeHere": "Escreve aqui..."
       }
     },
+    "lessons": {
+      "title": "Lições interativas",
+      "description": "Tutoriais guiados passo a passo sobre os fundamentos do xadrez",
+      "selectToBegin": "Seleciona uma lição para começares a aprender xadrez",
+      "difficulty": {
+        "beginner": "Principiante",
+        "intermediate": "Intermédio",
+        "advanced": "Avançado"
+      },
+      "startLesson": "Começar lição",
+      "backToLessons": "Voltar às lições",
+      "backToLesson": "Voltar à lição",
+      "startExercise": "Começar exercício",
+      "exercises": "Exercícios",
+      "correct": "Certo! Muito bem.",
+      "incorrect": "Errado. Tenta novamente.",
+      "progress": "Progresso",
+      "overallProgress": "Progresso geral",
+      "showHint": "Mostrar dica",
+      "hint": "Dica",
+      "tryMoves": "Experimenta uma destas jogadas",
+      "completed": "Concluído",
+      "exercisesCompleted": "exercícios concluídos",
+      "lessonCompleted": "Parabéns! Concluíste {{lesson}}!",
+      "completionMessage": "Concluíste com sucesso todos os exercícios desta lição. Continua o bom trabalho!",
+      "lessons": "Lições",
+      "backToLearn": "Voltar a Aprender",
+      "tryTheseMoves": "Experimenta estas jogadas:"
+    },
+    "practice": {
+      "title": "Prática tática",
+      "description": "Afina as tuas capacidades com puzzles e situações de jogos reais",
+      "selectExercise": "Seleciona um exercício para começares a praticar",
+      "progress": "Progresso",
+      "exercises": "Exercícios",
+      "completed": "Concluído",
+      "start": "Começar prática",
+      "showHint": "Mostrar dica",
+      "hintText": "Procura oportunidades táticas ou casas-chave que controlem a posição.",
+      "congratulations": "Parabéns!",
+      "completedCategory": "Concluíste todos os exercícios de {{category}}!",
+      "practice": "Prática",
+      "backToLearn": "Voltar a Aprender",
+      "backToPractice": "Voltar à prática",
+      "searchPlaceholder": "Pesquisar categorias de prática...",
+      "noCategoriesFound": "Nenhuma categoria encontrada",
+      "adjustSearchCriteria": "Experimenta ajustar os critérios de pesquisa",
+      "resetExercise": "Repor exercício",
+      "lookForBestMove": "Procura a melhor jogada nesta posição. Considera todos os motivos táticos!",
+      "comingSoon": "Brevemente",
+      "startTraining": "Começar treino",
+      "continue": "Continuar"
+    },
     "engines": {
       "title": "Engines",
+      "searchPlaceholder": "Pesquisar engines...",
+      "noEnginesFound": "Nenhum engine encontrado",
+      "noEnginesFoundMessage": "Experimenta ajustar a pesquisa ou adiciona um novo engine.",
+      "unknownEngine": "Engine desconhecido",
+      "selectImage": "Selecionar imagem",
+      "invalidConfiguration": "Configuração inválida",
       "settings": {
         "noEngine": "Nenhum engine selecionado",
+        "selectEngineTip": "Dica: seleciona um engine para editares as suas definições.",
         "searchSettings": "Configurações de pesquisa",
         "advancedSettings": "Configurações avançadas",
         "numOfLines": "Número de linhas",
@@ -263,6 +795,7 @@
       "card": {
         "games": "Jogos",
         "players": "Jogadores",
+        "tournaments": "Torneios",
         "storage": "Armazenamento"
       },
       "add": {
@@ -274,6 +807,7 @@
       },
       "settings": {
         "referenceDatabase": "Base de dados de referência",
+        "referenceDatabaseShort": "Referência",
         "indexed": "Indexado",
         "indexedDesc": "Indexes são usados para acelerar a pesquisa, mas ocupam armazenamento extra.",
         "events": "Eventos",
@@ -293,41 +827,85 @@
         "deleteSearchBooster": "Delete Booster",
         "searchBooster": "Search Booster",
         "searchBoosterBuilt": "Indexed {{indexed}} games in {{duration}}.",
-        "searchBoosterDeleteFailed": "Could not delete the search booster",
-        "searchBoosterDeleted": "Booster deleted. Position searches will scan every game until you build it again.",
-        "searchBoosterDesc": "The search booster indexes every position in the database so position searches can skip most games. It takes extra disk space, and you can delete and rebuild it at any time. Build it again after importing games to cover the new ones.",
-        "searchBoosterFailed": "Could not build the search booster",
+        "searchBoosterDeleteFailed": "Não foi possível eliminar o acelerador de pesquisa",
+        "searchBoosterDeleted": "Acelerador eliminado. As pesquisas de posições vão percorrer todos os jogos até o voltares a construir.",
+        "searchBoosterDesc": "O acelerador de pesquisa indexa todas as posições da base de dados para que as pesquisas de posições possam saltar a maioria dos jogos. Ocupa espaço extra em disco e podes eliminá-lo e reconstruí-lo a qualquer momento. Volta a construí-lo depois de importares jogos para incluir os novos.",
+        "searchBoosterFailed": "Não foi possível construir o acelerador de pesquisa",
         "searchBoosterProgress": "Indexed {{processed}} of {{total}} games",
-        "searchBoosterSkipped": "{{skipped}} games could not be read and were left out of the booster."
+        "searchBoosterSkipped": "Não foi possível ler {{skipped}} jogos, que ficaram de fora do acelerador."
       },
       "delete": {
         "title": "Apagar base de dados",
         "message": "Tens a certeza que queres apagar esta base de dados?"
+      },
+      "category": {
+        "games": "Jogos",
+        "puzzles": "Puzzles"
       }
     },
     "files": {
       "title": "Ficheiros",
       "fileType": {
+        "all": "Todos",
         "fileType": "Tipo de ficheiro",
         "game": "Jogo",
         "repertoire": "Repertório",
         "tournament": "Torneio",
         "puzzle": "Puzzle",
+        "variants": "Variantes",
         "other": "Outro",
         "folder": "Pasta"
       },
       "delete": {
         "title": "Apagar ficheiro",
-        "message": "Tens a certeza que queres apagar {{fileName}}?"
+        "message": "Tens a certeza que queres apagar {{fileName}}?",
+        "delete": "Eliminar"
       },
       "editMetadata": "Editar metadados",
       "edit": {
         "title": "Editar ficheiro"
       },
       "create": {
-        "title": "Criar ficheiro"
+        "title": "Criar ficheiro",
+        "pgnPlaceholder": "Cola aqui o teu PGN..."
       },
-      "search": "Procurar ficheiros"
+      "search": "Procurar ficheiros",
+      "noFiles": "Nenhum ficheiro encontrado",
+      "noFileSelected": "Nenhum ficheiro selecionado",
+      "noFilesTitle": "Ainda sem ficheiros",
+      "noFilesDescription": "Cria o teu primeiro ficheiro para analisares jogos, construíres repertórios ou estudares puzzles.",
+      "noFilesFound": "Nenhum ficheiro encontrado",
+      "noFilesFoundDescription": "Nenhum ficheiro corresponde à tua pesquisa. Experimenta ajustar os filtros.",
+      "name": "Nome",
+      "lastModified": "Última modificação",
+      "type": "Tipo",
+      "folder": "Pasta",
+      "game": {
+        "delete": {
+          "title": "Remover jogo",
+          "desc": "Tens a certeza de que queres remover este jogo?"
+        }
+      }
+    },
+    "gameTable": {
+      "date": "Data",
+      "plies": "Meias-jogadas",
+      "event": "Evento",
+      "site": "Local",
+      "from": "De",
+      "startDate": "Data de início",
+      "to": "Até",
+      "endDate": "Data de fim"
+    },
+    "gameNotation": {
+      "showMoves": "Mostrar jogadas",
+      "hideMoves": "Ocultar jogadas",
+      "showComments": "Mostrar comentários",
+      "hideComments": "Ocultar comentários",
+      "showVariations": "Mostrar variantes",
+      "repertoireView": "Vista de repertório",
+      "mainLine": "Linha principal",
+      "showVariationsTooltip": "Mostrar variantes"
     },
     "pgnInput": {
       "comments": "Comentários",
@@ -336,7 +914,45 @@
       "extraMarkups": "Anotações extras",
       "maxDepth": "Profundidade máxima",
       "totalMoves": "Total de jogadas"
+    },
+    "puzzle": {
+      "title": "Puzzle",
+      "jumpToNext": "Saltar para o puzzle seguinte",
+      "jumpToNextOff": "Desligado",
+      "jumpToNextOnSuccess": "Em caso de sucesso",
+      "jumpToNextOnSuccessAndFailure": "Em caso de sucesso e de falha",
+      "playerRating": "Classificação do jogador",
+      "maxRating": "Classificação máxima",
+      "newMax": "Novo máximo",
+      "rating": "Classificação do puzzle",
+      "averageSuccessRating": "Classificação média dos sucessos",
+      "averageFailRating": "Classificação média das falhas",
+      "selectDatabase": "Selecionar base de dados",
+      "ratingRange": "Intervalo de classificação",
+      "progressive": "Adaptativo",
+      "hideRating": "Ocultar classificação",
+      "inOrder": "Por ordem",
+      "newPuzzle": "Novo puzzle",
+      "analyzePosition": "Analisar posição",
+      "clearSession": "Limpar sessão",
+      "showingSolution": "A mostrar a solução",
+      "viewSolution": "Ver solução",
+      "loadingRatingRange": "A carregar o intervalo de classificação...",
+      "enterTitle": "Introduz o título do puzzle"
+    },
+    "tablebase": {
+      "title": "Tablebase",
+      "error": "Erro: ",
+      "dtm": "DTM {{count}}",
+      "dtz": "DTZ {{count}}",
+      "fiftyMoveRule": "*devido à regra dos 50 lances"
     }
+  },
+  "forkChooser": {
+    "replies": "{{n}} respostas",
+    "main": "principal",
+    "title": "Seletor de ramificação",
+    "description": "Mostrar as continuações disponíveis numa janela quando chegas a uma ramificação"
   },
   "settings": {
     "board": {
@@ -356,12 +972,23 @@
       "autoPromotionDesc": "Automaticamente promover para rainha",
       "coordinates": "Coordenadas",
       "coordinatesDesc": "Mostra coordenadas no tabuleiro",
+      "coordinatesNone": "Não",
+      "coordinatesInside": "Dentro do tabuleiro",
+      "coordinatesAll": "Todas as casas do tabuleiro",
       "autoSave": "Gravar automaticamente",
       "autoSaveDesc": "Grava automaticamente após cada jogada",
       "previewBoard": "Tabuleiro de visualização",
       "previewBoardDesc": "Mostra tabuleiro ao passar rato por cima de uma jogada na análise",
       "scrollThroughMoves": "Scroll pelas jogadas",
-      "scrollThroughMovesDesc": "Ativa ou desativa scroll pelas jogadas no tabuleiro"
+      "scrollThroughMovesDesc": "Ativa ou desativa scroll pelas jogadas no tabuleiro",
+      "practiceAnimationSpeed": "Velocidade da animação na prática de repertório",
+      "practiceAnimationSpeedDesc": "Controla a velocidade a que as jogadas são feitas ao praticar posições do repertório",
+      "practiceAnimationDisabled": "Desativado",
+      "practiceAnimationVeryFast": "Muito rápida",
+      "practiceAnimationFast": "Rápida",
+      "practiceAnimationNormal": "Normal",
+      "practiceAnimationSlow": "Lenta",
+      "practiceAnimationVerySlow": "Muito lenta"
     },
     "inputs": {
       "title": "Inputs",
@@ -381,17 +1008,97 @@
     },
     "anarchy": {
       "title": "Anarquia",
-      "desc": "Opções divertidas"
+      "desc": "Opções divertidas",
+      "forcedEnPassant": "En passant obrigatório",
+      "forcedEnPassantDesc": "Obriga-te a jogar en passant, se for uma jogada legal."
     },
     "appearance": {
       "title": "Aparência",
       "desc": "Customizar aspeto da aplicação",
+      "colorScheme": "Esquema de cores",
+      "colorSchemeDesc": "Preferência de modo claro ou escuro",
+      "auto": "Automático",
+      "light": "Claro",
+      "dark": "Escuro",
       "theme": {
-        "theme": "Tema"
+        "theme": "Tema",
+        "manage": "Gerir",
+        "manageTitle": "Gerir temas",
+        "customThemes": "Temas personalizados",
+        "builtInThemes": "Temas incluídos",
+        "createNew": "Criar novo",
+        "created": "Tema criado",
+        "createdMessage": "Tema {{name}} criado com sucesso",
+        "edit": "Editar tema",
+        "duplicate": "Duplicar tema",
+        "duplicated": "Tema duplicado",
+        "duplicatedMessage": "{{name}} criado com sucesso",
+        "export": "Exportar tema",
+        "exported": "Tema exportado",
+        "exportedMessage": "Tema {{name}} exportado com sucesso",
+        "exportFailed": "A exportação falhou",
+        "exportFailedMessage": "Não foi possível exportar o tema.",
+        "delete": "Eliminar tema",
+        "import": "Importar tema",
+        "importFromFile": "Importar de ficheiro",
+        "importFromJSON": "Importar de JSON",
+        "importTheme": "Importar tema",
+        "importDesc": "Cola abaixo o conteúdo JSON de um ficheiro de tema:",
+        "importPlaceholder": "Cola aqui o JSON do tema...",
+        "imported": "Tema importado",
+        "importedMessage": "{{name}} importado com sucesso",
+        "importFailed": "A importação falhou",
+        "importFailedMessage": "Formato de ficheiro de tema inválido",
+        "noCustomThemes": "Ainda não há temas personalizados. Cria o teu primeiro tema personalizado para começar.",
+        "builtIn": "Incluído",
+        "apply": "Aplicar tema",
+        "applied": "Tema aplicado",
+        "appliedMessage": "Tema {{name}} aplicado",
+        "name": "Nome do tema",
+        "nameRequired": "O nome do tema é obrigatório",
+        "namePlaceholder": "Introduz o nome do tema",
+        "description": "Descrição",
+        "descriptionPlaceholder": "Introduz a descrição do tema",
+        "author": "Autor",
+        "authorPlaceholder": "Introduz o nome do autor",
+        "create": "Criar",
+        "importFile": "Importar ficheiro",
+        "createError": "Falha ao criar o tema",
+        "deleteError": "Falha ao eliminar o tema",
+        "duplicateError": "Falha ao duplicar o tema",
+        "exportError": "Falha ao exportar o tema",
+        "importError": "Falha ao importar o tema",
+        "deleted": "Tema eliminado",
+        "deletedMessage": "Tema {{name}} eliminado",
+        "visualEditor": "Editor visual",
+        "updated": "Tema atualizado",
+        "updatedMessage": "Tema {{name}} atualizado com sucesso",
+        "saveError": "Falha ao guardar o tema",
+        "editTheme": "Editar tema",
+        "hidePreview": "Ocultar pré-visualização",
+        "showPreview": "Mostrar pré-visualização",
+        "basic": "Definições básicas",
+        "colors": "Cores",
+        "components": "Componentes",
+        "primaryColor": "Cor principal",
+        "defaultRadius": "Raio predefinido",
+        "fontFamily": "Tipo de letra",
+        "monospaceFont": "Tipo de letra monoespaçado",
+        "scale": "Escala",
+        "luminanceThreshold": "Limiar de luminância",
+        "fontSmoothing": "Suavização do tipo de letra",
+        "autoContrast": "Contraste automático",
+        "focusRing": "Contorno de foco",
+        "white": "Cor branca",
+        "black": "Cor preta",
+        "colorPalettes": "Paletas de cores",
+        "addColor": "Adicionar cor",
+        "newColorName": "Introduz o nome da cor",
+        "autoDesc": "Acompanha automaticamente a preferência do sistema"
       },
       "themeDesc": "Esquema de cores geral",
       "titleBar": "Barra de título",
-      "titleBarDesc": "Choose between native or custom title bar",
+      "titleBarDesc": "Escolhe entre barra de título nativa ou personalizada",
       "language": "Linguagem",
       "languageDesc": "Linguagem usada na aplicação",
       "native": "Nativo",
@@ -400,10 +1107,28 @@
       "fontSizeDesc": "Tamanho geral de fonte",
       "pieceSet": "Conjunto de peças",
       "pieceSetDesc": "Peças usadas no tabuleiro",
+      "blindfold": "Às cegas",
+      "blindfoldDesc": "O tabuleiro está visível mas as peças estão ocultas",
+      "zenHideEvalBar": "Ocultar a barra de avaliação no modo Zen",
+      "zenHideEvalBarDesc": "Ocultar a barra de avaliação e as setas do engine enquanto o modo Zen está ativo",
+      "zenFullscreen": "Ecrã inteiro no modo Zen",
+      "zenFullscreenDesc": "Pôr a janela em ecrã inteiro automaticamente quando o modo Zen é ativado",
       "boardImage": "Imagem do tabuleiro",
       "boardImageDesc": "Imagem usada como fundo do tabuleiro",
       "accentColor": "Cor principal",
-      "accentColorDesc": "Cor principal da aplicação"
+      "accentColorDesc": "Cor principal da aplicação",
+      "showDashboardOnStartup": "Mostrar o painel ao iniciar",
+      "showDashboardOnStartupDesc": "Mostrar o painel quando a aplicação inicia",
+      "showPlayInSidebar": "Mostrar Jogar na barra lateral",
+      "showPlayInSidebarDesc": "Adiciona à barra lateral uma ação rápida para abrir um novo tabuleiro de jogo",
+      "showAnalyzeInSidebar": "Mostrar Analisar na barra lateral",
+      "showAnalyzeInSidebarDesc": "Adiciona à barra lateral uma ação rápida para abrir um novo tabuleiro de análise",
+      "showPuzzlesInSidebar": "Mostrar Puzzles na barra lateral",
+      "showPuzzlesInSidebarDesc": "Adiciona à barra lateral uma ação rápida para começar puzzles",
+      "dateFormat": "Formato da data",
+      "dateFormatDesc": "Escolhe entre o formato de data internacional (AAAA-MM-DD) ou o da região",
+      "international": "Internacional",
+      "locale": "Da região"
     },
     "sound": {
       "title": "Som",
@@ -413,13 +1138,43 @@
       "collection": "Coleção de sons",
       "collectionDesc": "Coleção de sons usados"
     },
-    "keybindings": "Atalhos de teclado",
+    "keybindings": {
+      "title": "Atalhos de teclado",
+      "desc": "Personaliza os atalhos de teclado",
+      "placeholder": "Escreve para pesquisar nos atalhos de teclado",
+      "command": "Comando",
+      "keybinding": "Atalho de teclado"
+    },
     "directories": {
       "title": "Diretorias",
       "desc": "Customizar diretorias usadas pela aplicação",
       "files": "Diretoria para ficheiros",
       "filesDesc": "Aqui é onde os ficheiros de jogos estão armazenados na página de ficheiros"
-    }
+    },
+    "telemetry": "Telemetria",
+    "telemetryDesc": "Ajuda a melhorar o Pawn Appétit partilhando dados de utilização anónimos",
+    "about": "Acerca",
+    "aboutDesc": "Sabe mais sobre o Pawn Appétit",
+    "moveNotation": "Notação das jogadas",
+    "moveNotationDesc": "Escolhe como mostrar as peças na notação",
+    "symbols": "Símbolos (♔♕♖♗♘)",
+    "letters": "Letras (K Q R B N)",
+    "translatedLetters": "Letras traduzidas (R D T B C)",
+    "waysToMovePieces": "Formas de mover as peças",
+    "waysToMovePiecesDesc": "Move as peças arrastando, clicando ou das duas formas",
+    "drag": "Arrastar",
+    "click": "Clicar",
+    "both": "Ambos",
+    "searchPlaceholder": "Pesquisar definições",
+    "noResultsFound": "Nenhuma definição encontrada para",
+    "gameplay": "Jogo",
+    "analysis": "Análise",
+    "interface": "Interface",
+    "system": "Sistema",
+    "telemetryLoading": "A carregar as definições de telemetria...",
+    "telemetryDetails": "Os dados de telemetria são anónimos e ajudam-nos a perceber como o Pawn Appétit é usado, para melhorar a experiência. Nunca recolhemos informações pessoais nem o conteúdo dos jogos. Os dados são guardados de forma segura com o Supabase.",
+    "pickValue": "Escolher valor",
+    "pressAnyKey": "Prime qualquer tecla"
   },
   "formatters": {
     "dateFormat": "{{date, dateformat}}",
@@ -433,14 +1188,285 @@
     "durationLong": "{{duration, durationLong}}",
     "score": "{{score, score}}"
   },
+  "keybindings": {
+    "openFile": "Abrir ficheiro",
+    "saveFile": "Guardar ficheiro",
+    "appReload": "Recarregar",
+    "exitApp": "Sair do Pawn Appétit",
+    "spotlightSearch": "Pesquisa rápida",
+    "newBoardTab": "Novo separador de tabuleiro",
+    "closeBoardTab": "Fechar separador de tabuleiro",
+    "cycleBoardTabs": "Percorrer os separadores de tabuleiro",
+    "reverseCycleBoardTabs": "Percorrer os separadores de tabuleiro em sentido inverso",
+    "boardTabOne": "Ir para o separador de tabuleiro um",
+    "boardTabTwo": "Ir para o separador de tabuleiro dois",
+    "boardTabThree": "Ir para o separador de tabuleiro três",
+    "boardTabFour": "Ir para o separador de tabuleiro quatro",
+    "boardTabFive": "Ir para o separador de tabuleiro cinco",
+    "boardTabSix": "Ir para o separador de tabuleiro seis",
+    "boardTabSeven": "Ir para o separador de tabuleiro sete",
+    "boardTabEight": "Ir para o separador de tabuleiro oito",
+    "boardTabLast": "Ir para o último separador de tabuleiro à direita",
+    "playBoard": "Jogar",
+    "analyzeBoard": "Analisar",
+    "trainBoard": "Treinar",
+    "importBoard": "Importar",
+    "copyFen": "Copiar FEN",
+    "copyPgn": "Copiar PGN",
+    "pasteFen": "Colar FEN",
+    "exportGame": "Exportar jogo",
+    "nextMove": "Jogada seguinte",
+    "previousMove": "Jogada anterior",
+    "goToBranchStart": "Ir para o início do ramo",
+    "goToBranchEnd": "Ir para o fim do ramo",
+    "goToStart": "Ir para o início do jogo",
+    "goToEnd": "Ir para o fim do jogo",
+    "nextBranching": "Ponto de ramificação seguinte",
+    "previousBranching": "Ponto de ramificação anterior",
+    "nextBranch": "Ramo seguinte",
+    "previousBranch": "Ramo anterior",
+    "annotationBrilliant": "Alternar anotação de jogada brilhante",
+    "annotationGood": "Alternar anotação de boa jogada",
+    "annotationInteresting": "Alternar anotação de jogada interessante",
+    "annotationDubious": "Alternar anotação de jogada dúbia",
+    "annotationMistake": "Alternar anotação de erro",
+    "annotationBlunder": "Alternar anotação de erro grave",
+    "deleteMove": "Eliminar jogada",
+    "promoteVariation": "Promover variante",
+    "deleteVariation": "Eliminar variante",
+    "addVariation": "Adicionar variante",
+    "collapseVariations": "Recolher variantes",
+    "addComment": "Adicionar comentário",
+    "editComment": "Editar comentário",
+    "practiceTab": "Ir para o separador de prática",
+    "analysisTab": "Ir para o separador de análise",
+    "databaseTab": "Ir para o separador da base de dados",
+    "annotateTab": "Ir para o separador de anotação",
+    "infoTab": "Ir para o separador de informação",
+    "toggleEvalBar": "Alternar barra de avaliação e setas",
+    "toggleAllEngines": "Alternar todos os engines",
+    "toggleBlur": "Alternar desfocagem",
+    "toggleEngine": "Alternar engine",
+    "stopEngine": "Parar engine",
+    "analyzePosition": "Analisar posição",
+    "infiniteAnalysis": "Análise infinita",
+    "flipBoard": "Virar tabuleiro",
+    "resetPosition": "Repor posição",
+    "setupPosition": "Configurar posição",
+    "swapOrientation": "Trocar orientação",
+    "clearShapes": "Limpar formas",
+    "blindfold": "Às cegas",
+    "findPosition": "Procurar posição",
+    "quickSearch": "Pesquisa rápida",
+    "filterGames": "Filtrar jogos",
+    "toggleSidebar": "Alternar barra lateral",
+    "toggleNotation": "Alternar notação",
+    "toggleFullscreen": "Alternar ecrã inteiro",
+    "toggleZenMode": "Alternar modo Zen",
+    "focusBoard": "Focar o tabuleiro",
+    "focusMoves": "Focar as jogadas",
+    "showHint": "Mostrar dica",
+    "retryPosition": "Repetir posição",
+    "markAsCorrect": "Marcar como certa",
+    "skipPosition": "Saltar posição",
+    "addToRepertoire": "Adicionar ao repertório",
+    "removeFromRepertoire": "Remover do repertório",
+    "undo": "Anular",
+    "redo": "Refazer",
+    "newGame": "Novo jogo",
+    "duplicateTab": "Duplicar separador",
+    "openSettings": "Abrir definições",
+    "showKeybindings": "Mostrar atalhos de teclado",
+    "toggleHelp": "Alternar ajuda",
+    "jumpToMove": "Saltar para a jogada",
+    "goToPositionNumber": "Ir para o número da posição",
+    "previousGame": "Jogo anterior",
+    "nextGame": "Jogo seguinte"
+  },
+  "errors": {
+    "failedToLoadAnalysisPanels": "Falha ao carregar os painéis de análise",
+    "failedToLoadGameAnalysis": "Falha ao carregar a análise do jogo",
+    "failedToInitializeChessBoard": "Falha ao inicializar o tabuleiro de xadrez",
+    "failedToLoadMobileBoardLayout": "Falha ao carregar a disposição do tabuleiro para telemóvel",
+    "defaultLayout": "Disposição predefinida",
+    "unexpectedError": "Erro inesperado:",
+    "invalidMove": "Jogada inválida"
+  },
+  "window": {
+    "minimize": "Minimizar janela",
+    "maximize": "Maximizar janela",
+    "maximizeRestore": "Maximizar/restaurar janela",
+    "close": "Fechar janela"
+  },
+  "sidebar": {
+    "more": "Mais"
+  },
+  "board": {
+    "human": "Humano",
+    "moveInput": {
+      "enterMove": "Introduzir jogada",
+      "invalidMove": "Jogada inválida"
+    },
+    "choosePromotionPiece": "Escolhe a peça de promoção:"
+  },
+  "themes": {
+    "preview": {
+      "title": "Pré-visualização do tema",
+      "preview": "Pré-visualização",
+      "unknown": "Desconhecido",
+      "colorPalette": "Paleta de cores",
+      "componentExamples": "Exemplos de componentes",
+      "buttons": "Botões",
+      "inputs": "Campos",
+      "data": "Dados",
+      "feedback": "Feedback",
+      "primaryButton": "Botão principal",
+      "outline": "Contorno",
+      "light": "Claro",
+      "subtle": "Discreto",
+      "extraSmall": "Muito pequeno",
+      "small": "Pequeno",
+      "medium": "Médio",
+      "large": "Grande",
+      "textInput": "Campo de texto",
+      "enterText": "Introduz texto",
+      "withIcon": "Com ícone",
+      "searchPlaceholder": "Pesquisar...",
+      "switch": "Interruptor",
+      "enableNotifications": "Ativar notificações",
+      "slider": "Controlo deslizante",
+      "name": "Nome",
+      "email": "E-mail",
+      "role": "Função",
+      "demoUser1": "João Silva",
+      "demoUser2": "Maria Santos",
+      "demoUser3": "Rui Costa",
+      "admin": "Administrador",
+      "user": "Utilizador",
+      "moderator": "Moderador",
+      "filled": "Preenchido",
+      "dot": "Ponto",
+      "settings": "Definições",
+      "userProfile": "Perfil do utilizador",
+      "typography": "Tipografia",
+      "heading1": "Título 1",
+      "heading2": "Título 2",
+      "heading3": "Título 3",
+      "largeText": "Texto grande com o tipo de letra: {{fontFamily}}",
+      "regularText": "Texto normal que demonstra o estilo predefinido do tipo de letra.",
+      "smallDimmedText": "Texto pequeno e esbatido para informação secundária.",
+      "monospaceText": "Texto monoespaçado: {{fontFamily}}",
+      "layoutSpacing": "Disposição e espaçamento",
+      "cardWithRadius": "Cartão com raio {{radius}}",
+      "scaleFactor": "Fator de escala: {{scale}}",
+      "cardWithShadow": "Cartão com sombra",
+      "usingThemeColors": "Com as cores e o espaçamento do tema"
+    }
+  },
+  "about": {
+    "tauriVersion": "Versão do Tauri: {{version}}"
+  },
+  "train": {
+    "chessMasteryHub": "Centro de domínio do xadrez",
+    "progressTooltip": "Progresso",
+    "yourProgress": "O teu progresso",
+    "overallProgress": "Progresso geral",
+    "streak": "Série",
+    "streakDays": "{{count}} dias",
+    "level": "Nível",
+    "totalPoints": "Pontos totais",
+    "beginner": "Principiante",
+    "intermediate": "Intermédio",
+    "advanced": "Avançado",
+    "master": "Mestre"
+  },
   "databaseOptions": {
+    "player": "Jogador",
+    "search": "Pesquisar",
+    "color": "Cor",
+    "result": "Resultado",
+    "any": "Qualquer",
+    "whiteWon": "Brancas ganharam",
+    "draw": "Empate",
+    "blackWon": "Pretas ganharam",
+    "from": "De",
+    "to": "Até",
+    "startDate": "Data de início",
+    "endDate": "Data de fim",
+    "position": "Posição",
+    "exact": "Exata",
+    "partial": "Parcial",
+    "currentPosition": "Posição atual",
+    "similarStructure": "Estrutura semelhante",
+    "empty": "Vazio",
     "anyCount": "Any",
     "clearMaterial": "Clear",
     "eitherColor": "Any",
-    "markEmpty": "Mark square as empty — games where anything stands here are excluded",
+    "markEmpty": "Marcar a casa como vazia — são excluídos os jogos em que haja alguma coisa aqui",
+    "since": "Desde",
+    "until": "Até",
+    "pickDate": "Escolher data",
+    "playerUsername": "Nome de utilizador do jogador",
+    "selectColor": "Selecionar cor",
     "material": "Material",
-    "materialCountTooLow": "An exact count cannot be lower than the pieces placed on the board.",
-    "materialExact": "Exact material",
-    "materialExactHint": "Choose the exact total for each piece, or Any to leave it unrestricted."
+    "materialCountTooLow": "Uma contagem exata não pode ser inferior às peças colocadas no tabuleiro.",
+    "materialExact": "Material exato",
+    "materialExactHint": "Escolhe o total exato de cada peça, ou Qualquer para não restringir."
+  },
+  "gameInfo": {
+    "unknownEvent": "Evento desconhecido",
+    "unknownSite": "Local desconhecido",
+    "unknownElo": "ELO desconhecido",
+    "openingFor": "abertura para",
+    "unknownPlaceholder": "?",
+    "unknownDate": "????.??.??"
+  },
+  "units": {
+    "count": "{{count, number}}",
+    "bytes": "{{bytes, bytes}}",
+    "bytesLong": "{{bytes, bytesLong}}",
+    "bytesLabels": {
+      "bytes": "Bytes",
+      "bytesLong": "Bytes",
+      "kilobytes": "KB",
+      "megabytes": "MB",
+      "gigabytes": "GB",
+      "terabytes": "TB",
+      "kilobytesLong": "Kilobytes",
+      "megabytesLong": "Megabytes",
+      "gigabytesLong": "Gigabytes",
+      "terabytesLong": "Terabytes"
+    },
+    "nodes": "{{nodes, nodes}}",
+    "nodesLong": "{{nodes, nodesLong}}",
+    "nodesLabels": {
+      "thousand": "k",
+      "million": "M",
+      "billion": "B",
+      "trillion": "T",
+      "quadrillion": "Q",
+      "quintillion": "Qi",
+      "nodes": "nós",
+      "nodesPerSecond": "nós/s"
+    },
+    "duration": "{{duration, duration}}",
+    "durationLong": "{{duration, durationLong}}",
+    "durationLabels": {
+      "seconds": "s",
+      "minutes": "m",
+      "hours": "h",
+      "days": "d",
+      "secondsLong": "segundos",
+      "minutesLong": "minutos",
+      "hoursLong": "horas",
+      "daysLong": "dias"
+    },
+    "score": "{{score, score}}",
+    "scoreLabels": {
+      "mate": "M",
+      "dtz": "DTZ",
+      "centipawns": "cp",
+      "centipawnsLong": "centipeões"
+    }
   }
 }
